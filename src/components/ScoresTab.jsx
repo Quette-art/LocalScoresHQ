@@ -592,6 +592,7 @@ export default function ScoresTab({
     ![
       "Soccer",
       "Football",
+      "Basketball",
     ].includes(selectedSport)
   ) {
     return (
