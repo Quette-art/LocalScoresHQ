@@ -31,6 +31,10 @@ export const rooseveltBasketball = schedule.map(([date, opponent, site, time = "
   team1: site === "Away" ? roosevelt : opponent,
   team2: site === "Home" ? roosevelt : opponent,
   location: event || (site === "Home" ? "Theodore Roosevelt High School" : "Away"),
-  score1: null,
-  score2: null,
+  score1: date === "2026-12-02" ? 27 : null,
+  score2: date === "2026-12-02" ? 14 : null,
+  ...(date === "2026-12-02" && {
+    sourceTier: "MaxPreps",
+    sourceUrl: "https://www.maxpreps.com/dc/basketball/girls/game/roosevelt-washington-vs-washington-leadership-academy-leadership-knights/12-2-2026/?c=42d68fc1-3e4d-4fd1-a5a5-0022d6de5c5a",
+  }),
 }));

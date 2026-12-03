@@ -86,3 +86,16 @@
     scroll-padding-inline: 10px;
   }
 }
+
+.scores-basketball-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 14px 8px;
+}
+
+@media (max-width: 900px) {
+  .scores-region-filter.scores-basketball-filter {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  }
+}

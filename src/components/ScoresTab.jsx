@@ -216,23 +216,6 @@ export default function ScoresTab({
     }));
   }, [selectedDate, selectedSport]);
 
-  const divisions = useMemo(() => {
-    const list = [
-      ...new Set(
-        regionGames
-          .filter(
-            (game) => game.date === selectedDate
-          )
-          .map(
-            (game) =>
-              game.division || "Unknown"
-          )
-      ),
-    ];
-
-    return ["ALL", ...list];
-  }, [regionGames, selectedDate]);
-
   const filteredGames = useMemo(() => {
     const gamesForDateAndDivision =
       regionGames.filter((game) => {
@@ -646,6 +629,22 @@ export default function ScoresTab({
         </div>
       )}
 
+      {selectedSport === "Basketball" && (
+        <div className="scores-region-filter scores-basketball-filter" role="group" aria-label="Filter basketball by division">
+          {["ALL", "Boys Varsity", "Girls Varsity", "Boys JV", "Girls JV"].map((division) => (
+            <button
+              key={division}
+              type="button"
+              className={`scores-region-btn ${divisionFilter === division ? "active" : ""}`}
+              aria-pressed={divisionFilter === division}
+              onClick={() => setDivisionFilter(division)}
+            >
+              {division === "ALL" ? "All Games" : division}
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="date-scroll">
         {uniqueDates.map((date) => (
           <button
@@ -658,7 +657,7 @@ export default function ScoresTab({
             onClick={() => {
               manuallySelectedDate.current = true;
               setSelectedDate(date);
-              setDivisionFilter("ALL");
+              if (selectedSport !== "Basketball") setDivisionFilter("ALL");
             }}
           >
             {new Date(
