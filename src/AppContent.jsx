@@ -1,7 +1,9 @@
+import { kickoff } from "./fanPicksPolicy.js";
+import { hasFinal, todayEastern } from "./dashboardUtils.js";
 import AdminSiteStats from "./components/AdminSiteStats";
 import { teamSearchLabel } from "./teamSummary.js";
 import { Search, Settings } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Routes,
   Route,
@@ -69,6 +71,37 @@ function TeamProfileRoute({ games, onGameClick }) {
   );
 }
 
+const SPORTS = [
+  { name: "Football", icon: "\uD83C\uDFC8" },
+  { name: "Soccer", icon: "\u26bd" },
+  { name: "Basketball", icon: "\uD83C\uDFC0" },
+  { name: "Baseball", icon: "\u26BE" },
+];
+
+function orderSports(games, now) {
+  const today = todayEastern(new Date(now));
+  const ranks = new Map();
+  for (const game of games) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(game.date) || game.date < today || hasFinal(game)) continue;
+    const closed = /^(final|live|in[ -]progress|cancelled|canceled|postponed|forfeit)$/i;
+    if (closed.test(game.status) || closed.test(game.scheduleStatus)) continue;
+    const startTime = String(game.time || "").split(/\s+[-–]\s+/)[0];
+    const start = kickoff({ date: game.date, time: startTime });
+    if (start !== null && start < now) continue;
+    // Put untimed games after timed games on the same Eastern calendar day.
+    const slot = start ?? kickoff({ date: game.date, time: "11:59 PM" }) + 59999;
+    const rank = ranks.get(game.sport);
+    if (!rank || slot < rank.slot) ranks.set(game.sport, { slot, count: 1 });
+    else if (slot === rank.slot) rank.count++;
+  }
+  const empty = { slot: Infinity, count: 0 };
+  return [...SPORTS].sort((a, b) => {
+    const left = ranks.get(a.name) || empty;
+    const right = ranks.get(b.name) || empty;
+    return left.slot - right.slot || right.count - left.count;
+  });
+}
+
 function gamesLookSame(prev, next) {
   if (prev.length !== next.length) return false;
   return prev.every((game, index) => {
@@ -114,12 +147,17 @@ export default function AppContent() {
 
   const isAdmin = !!adminUser;
 
-  const sports = [
-    { name: "Football", icon: "\uD83C\uDFC8" },
-    { name: "Soccer", icon: "\u26bd" },
-    { name: "Basketball", icon: "\uD83C\uDFC0" },
-    { name: "Baseball", icon: "\u26BE" },
-  ];
+  const [scheduleClock, setScheduleClock] = useState(Date.now);
+  useEffect(() => {
+    const refresh = () => setScheduleClock(Date.now());
+    const timer = window.setInterval(refresh, 60_000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  const sports = useMemo(() => orderSports(games, scheduleClock), [games, scheduleClock]);
 
   const sportIcons = {
     Baseball: "\u26BE",
@@ -204,7 +242,7 @@ export default function AppContent() {
 
       const localIds = new Set(upcomingGames.map((g) => g.id));
       const extraGames = firebaseGames
-        .filter((game) => game.sport === "Football" && !localIds.has(game.id))
+        .filter((game) => SPORTS.some((sport) => sport.name === game.sport) && !localIds.has(game.id))
         .map((game) => ({
           ...game,
           ...(gameStatuses[game.id] ? { status: gameStatuses[game.id] } : {}),
