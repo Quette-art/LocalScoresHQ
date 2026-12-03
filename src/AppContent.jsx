@@ -127,7 +127,7 @@ export default function AppContent() {
       ? "favorites"
       : sessionStorage.getItem("activeTab") || "home";
   });
-  const [selectedSport, setSelectedSport] = useState("Football");
+  const [sportOverride, setSelectedSport] = useState(null);
   const [games, setGames] = useState(upcomingGames);
   const [selectedGame, setSelectedGame] = useState(null);
   const selectedGameRef = useRef(null);
@@ -158,6 +158,8 @@ export default function AppContent() {
     };
   }, []);
   const sports = useMemo(() => orderSports(games, scheduleClock), [games, scheduleClock]);
+
+  const selectedSport = sportOverride ?? (activeTab === "scores" ? sports[0].name : "Football");
 
   const sportIcons = {
     Baseball: "\u26BE",
@@ -351,6 +353,10 @@ export default function AppContent() {
   const handleTabChange = (tab) => {
     if (!tab || typeof tab !== "string") return;
     if (tab === "admin" && !isAdmin) return;
+    if (tab === "scores" && activeTab !== "scores") {
+      setScheduleClock(Date.now());
+      setSelectedSport(null);
+    }
     setActiveTab(tab);
     sessionStorage.setItem("activeTab", tab);
     setSelectedGame(null);
