@@ -1,5 +1,5 @@
 import { resultValue } from "../dashboardUtils.js";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   doc,
   setDoc,
@@ -109,11 +109,10 @@ export default function ScoresTab({
   openGameDetails,
   isAdmin,
 }) {
-  const [selectedDate, setSelectedDate] = useState("");
+  const [requestedDate, setRequestedDate] = useState("");
   const [divisionFilter, setDivisionFilter] = useState("ALL");
   const [regionFilter, setRegionFilter] = useState("ALL");
   const [clock, setClock] = useState(() => Date.now());
-  const manuallySelectedDate = useRef(false);
 
   useEffect(() => {
     const updateClock = () => setClock(Date.now());
@@ -128,7 +127,8 @@ export default function ScoresTab({
   }, []);
 
   useEffect(() => {
-    manuallySelectedDate.current = false;
+    setRequestedDate("");
+    setDivisionFilter("ALL");
   }, [selectedSport, regionFilter]);
   const [selectedGame, setSelectedGame] = useState(null);
   const [team1Score, setTeam1Score] = useState("");
@@ -157,7 +157,12 @@ export default function ScoresTab({
 
   const sportGames = useMemo(() => {
     return games.filter(
-      (game) => game.sport === selectedSport
+      (game) => game.sport === selectedSport && game.date && (
+        selectedSport !== "Basketball" ||
+        (!/\b(?:JV|Junior Varsity)\b/i.test(`${game.division || ""} ${game.ageGroup || ""}`) &&
+          game.team1 && game.team2 &&
+          game.team1 !== "Opponent TBD" && game.team2 !== "Opponent TBD")
+      )
     );
   }, [games, selectedSport]);
 
@@ -190,23 +195,23 @@ export default function ScoresTab({
     ].sort();
   }, [regionGames]);
 
+  const divisionGames = useMemo(() => {
+    if (selectedSport !== "Basketball" || divisionFilter === "ALL") return regionGames;
+    return regionGames.filter((game) => game.division === divisionFilter);
+  }, [regionGames, selectedSport, divisionFilter]);
+
   const uniqueDates = useMemo(() => {
     return [
-      ...new Set(regionGames.map((game) => game.date)),
+      ...new Set(divisionGames.map((game) => game.date)),
     ].sort();
-  }, [regionGames]);
+  }, [divisionGames]);
 
   const defaultDate = useMemo(
     () => selectScoreboardDate(uniqueDates, new Date(clock)),
     [uniqueDates, clock]
   );
 
-  useEffect(() => {
-    // Keep dates the visitor explicitly tapped, even when the clock rolls over.
-    if (manuallySelectedDate.current && uniqueDates.includes(selectedDate)) return;
-    setSelectedDate(defaultDate);
-    setDivisionFilter("ALL");
-  }, [defaultDate, selectedSport, regionFilter, uniqueDates, selectedDate]);
+  const selectedDate = uniqueDates.includes(requestedDate) ? requestedDate : defaultDate;
 
   useEffect(() => {
     setNewGame((previousGame) => ({
@@ -217,20 +222,9 @@ export default function ScoresTab({
   }, [selectedDate, selectedSport]);
 
   const filteredGames = useMemo(() => {
-    const gamesForDateAndDivision =
-      regionGames.filter((game) => {
-        const matchesDate =
-          game.date === selectedDate;
+    const gamesForDate = divisionGames.filter((game) => game.date === selectedDate);
 
-        const matchesDivision =
-          divisionFilter === "ALL" ||
-          (game.division || "Unknown") ===
-            divisionFilter;
-
-        return matchesDate && matchesDivision;
-      });
-
-    return [...gamesForDateAndDivision].sort(
+    return gamesForDate.sort(
       (gameA, gameB) => {
         const gameAFavoriteCount =
           (favoriteTeams.includes(
@@ -277,9 +271,8 @@ export default function ScoresTab({
       }
     );
   }, [
-    regionGames,
+    divisionGames,
     selectedDate,
-    divisionFilter,
     favoriteTeams,
   ]);
 
@@ -631,7 +624,7 @@ export default function ScoresTab({
 
       {selectedSport === "Basketball" && (
         <div className="scores-region-filter scores-basketball-filter" role="group" aria-label="Filter basketball by division">
-          {["ALL", "Boys Varsity", "Girls Varsity", "Boys JV", "Girls JV"].map((division) => (
+          {["ALL", "Boys Varsity", "Girls Varsity"].map((division) => (
             <button
               key={division}
               type="button"
@@ -654,11 +647,7 @@ export default function ScoresTab({
                 ? "active"
                 : ""
             }`}
-            onClick={() => {
-              manuallySelectedDate.current = true;
-              setSelectedDate(date);
-              if (selectedSport !== "Basketball") setDivisionFilter("ALL");
-            }}
+            onClick={() => setRequestedDate(date)}
           >
             {new Date(
               date + "T00:00:00"
@@ -873,11 +862,7 @@ export default function ScoresTab({
 
       <div className="games-list">
         {filteredGames.length === 0 ? (
-          <div className="loadingWrapper">
-            <div className="skeleton-card" />
-            <div className="skeleton-card" />
-            <div className="skeleton-card" />
-          </div>
+          <p role="status">No games scheduled.</p>
         ) : (
           filteredGames.map((game) => {
             const isFinal =
