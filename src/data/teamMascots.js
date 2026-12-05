@@ -636,9 +636,6 @@ const basketballMascotAliases = new Map([
   // These are the same Landover Hills school, but distinct schedule squads.
   ["New Hope Academy Regional", "New Hope Academy National"],
   ["New Hope Academy (Landover Hills)", "New Hope Academy National"],
-  // Football schedule labels for the same Maryland schools. Display only.
-  ["SEED School", "SEED"],
-  ["Milford Mill", "Milford Mill Academy"],
 ]);
 
 const mascotKey = (teamName) => {
@@ -754,9 +751,8 @@ for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ..
   standingsMascots[team] ??= scoreMascots[team];
 }
 
-// Sport-neutral compact marks for shared basketball and football schools.
-// Leave the full team crests and standings artwork unchanged.
-const sharedScoreOnlySlugs = new Map([
+// Preserve existing marks on other sports and full crests on all team pages.
+const basketballScoreOnlySlugs = new Map([
   ["KIPP College Prep", "kipp-college-prep"],
   ["Jackson-Reed", "jackson-reed"],
   ["Bishop Ireton", "bishop-ireton"],
@@ -832,12 +828,9 @@ export const getTeamMascot = (teamName = "") =>
 
 export const getScoreMascot = (teamName = "", sport = "") => {
   const key = mascotKey(teamName);
-  const sharedSlug = sport === "Basketball" || sport === "Football"
-    ? sharedScoreOnlySlugs.get(key)
-    : null;
-  if (sport === "Football" && scoreMascots[key]) return scoreMascots[key];
-  return sharedSlug
-    ? `/mascots/optimized/basketball/${sharedSlug}-score-v1.webp`
+  const basketballSlug = sport === "Basketball" ? basketballScoreOnlySlugs.get(key) : null;
+  return basketballSlug
+    ? `/mascots/optimized/basketball/${basketballSlug}-score-v1.webp`
     : scoreMascots[key] || null;
 };
 
