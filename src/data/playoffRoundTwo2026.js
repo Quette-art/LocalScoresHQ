@@ -1,6 +1,27 @@
 // Kickoffs use America/New_York. Blank scores are intentional.
 export const playoffRoundTwo2026 = [
   {
+    "id": "fb-2026-12-04-quince-orchard-flowers",
+    "date": "2026-12-04",
+    "time": "4:00 PM",
+    "team1": "Quince Orchard",
+    "team2": "Flowers",
+    "location": "Navy-Marine Corps Memorial Stadium, Annapolis",
+    "notes": "MPSSAA Class 4A state championship. Quince Orchard won 10–0 for its third consecutive undefeated state championship. Final and title confirmed by user-supplied screenshots of @qohsfootball and @mocogridiron. Date, kickoff and neutral venue confirmed by the school's announcement: https://mcps01mstr1h70hprod.azurewebsites.net/schools/qohs/news-index/qo-football-vs.-seneca-valley/.",
+    "sourceUrl": "https://www.instagram.com/qohsfootball/",
+    "sourceTier": "Official team report (user-supplied screenshot)",
+    "sport": "Football",
+    "division": "Varsity",
+    "ageGroup": "Varsity",
+    "score1": 10,
+    "score2": 0,
+    "scheduleStatus": "Final",
+    "verificationStatus": "Published",
+    "subjectToChange": false,
+    "lastChecked": "2026-12-04",
+    "status": "Final"
+  },
+  {
     "id": "fb-2026-11-28-digital-pioneers-anacostia",
     "date": "2026-11-28",
     "time": "3:30 PM",
