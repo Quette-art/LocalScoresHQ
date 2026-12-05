@@ -55,7 +55,7 @@ const getTeamAvatar = (name) => {
   return { initials, color };
 };
 
-const TeamAvatar = ({ name }) => {
+const TeamAvatar = ({ name, footballScoreboard = false }) => {
   const { color } = getTeamAvatar(name);
 
   return (
@@ -63,6 +63,7 @@ const TeamAvatar = ({ name }) => {
       teamName={name}
       className="team-avatar"
       fallbackColor={color}
+      footballScoreboard={footballScoreboard}
     />
   );
 };
@@ -352,7 +353,7 @@ const upcomingGames = useMemo(() => {
                 >
                   <div className="scoreboard-mini-teams">
                     <div className="scoreboard-mini-team">
-                      <TeamAvatar name={game.team1} />
+                      <TeamAvatar name={game.team1} footballScoreboard={activeSport === "Football"} />
                       <span className={team1Won ? "winner" : "loser"}>
                         {game.team1}
                       </span>
@@ -362,7 +363,7 @@ const upcomingGames = useMemo(() => {
                     </div>
 
                     <div className="scoreboard-mini-team">
-                      <TeamAvatar name={game.team2} />
+                      <TeamAvatar name={game.team2} footballScoreboard={activeSport === "Football"} />
                       <span className={team2Won ? "winner" : "loser"}>
                         {game.team2}
                       </span>

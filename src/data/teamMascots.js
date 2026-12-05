@@ -751,6 +751,24 @@ for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ..
   standingsMascots[team] ??= scoreMascots[team];
 }
 
+// Previously unbranded football teams. Original mascot-first LocalScoresHQ artwork.
+const newFootballScoreboardMarks = new Map();
+for (const [team, slug] of [
+  ["Quince Orchard", "quince-orchard"],
+  ["Churchill", "winston-churchill"],
+  ["Sherwood", "sherwood"],
+  ["Mergenthaler Vo-Tech", "mergenthaler-vo-tech"],
+]) {
+  const path = `/mascots/optimized/football/${slug}`;
+  teamMascots[team] ??= `${path}-crest-v1.webp`;
+  scoreMascots[team] ??= `${path}-score-v1.webp`;
+  standingsMascots[team] ??= scoreMascots[team];
+  newFootballScoreboardMarks.set(team, scoreMascots[team]);
+}
+
+export const getFootballScoreboardMascot = (teamName = "") =>
+  newFootballScoreboardMarks.get(mascotKey(teamName)) || null;
+
 // Preserve existing marks on other sports and full crests on all team pages.
 const basketballScoreOnlySlugs = new Map([
   ["KIPP College Prep", "kipp-college-prep"],

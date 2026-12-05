@@ -28,6 +28,17 @@ test("Recent Finals pairs each team with its score and highlights only winners",
       { ...base, id: "home-win", date: "2026-10-23", team1: "Wise", team2: "Suitland", score1: 14, score2: 7 },
       { ...base, id: "tie", date: "2026-10-22", team1: "Bowie", team2: "Parkdale", score1: 0, score2: 0 },
     ] }));
+    const scoreboardHtml = renderToString(React.createElement(Home, { games: [
+      { ...base, id: "qo", date: "2026-12-04", team1: "Quince Orchard", team2: "Flowers", score1: 10, score2: 0 },
+      { ...base, id: "churchill", date: "2026-11-27", team1: "Churchill", team2: "Flowers", score1: 10, score2: 13 },
+      { ...base, id: "sherwood", date: "2026-11-27", team1: "Sherwood", team2: "Mergenthaler Vo-Tech", score1: 37, score2: 50 },
+    ] }));
+    const scoreboard = scoreboardHtml.split('class="sport-scoreboard-grid"')[1].split("Recent Finals")[0];
+    for (const slug of ["quince-orchard", "winston-churchill", "sherwood", "mergenthaler-vo-tech"]) {
+      assert.ok(scoreboard.includes(`/mascots/optimized/football/${slug}-score-v1.webp`), slug);
+    }
+    const { getTeamMascot } = await server.ssrLoadModule("/src/data/teamMascots.js");
+    assert.ok(scoreboard.includes(getTeamMascot("Flowers")));
     const finals = html.slice(html.indexOf("Recent Finals"));
     const rows = [...finals.matchAll(/<div class="home-final-team (is-[a-z]+)">([\s\S]*?)<\/div>/g)];
     const expected = [
