@@ -918,6 +918,7 @@ export default function ScoresTab({
                   >
                     <TeamMascot
   teamName={game.team1}
+  sport={game.sport || selectedSport}
   className="score-team-mascot"
 />
 <span>{team1Favorite ? "⭐ " : ""}{game.team1}</span>
@@ -951,6 +952,7 @@ export default function ScoresTab({
                   >
                     <TeamMascot
   teamName={game.team2}
+  sport={game.sport || selectedSport}
   className="score-team-mascot"
 />
 <span>{team2Favorite ? "⭐ " : ""}{game.team2}</span>
@@ -994,6 +996,7 @@ export default function ScoresTab({
                   >
                     <TeamMascot
   teamName={game.team1}
+  sport={game.sport || selectedSport}
   className="score-team-mascot"
 />
 <span>{team1Favorite ? "⭐ " : ""}{game.team1}</span>
@@ -1019,6 +1022,7 @@ export default function ScoresTab({
                   >
                     <TeamMascot
   teamName={game.team2}
+  sport={game.sport || selectedSport}
   className="score-team-mascot"
 />
 <span>{team2Favorite ? "⭐ " : ""}{game.team2}</span>

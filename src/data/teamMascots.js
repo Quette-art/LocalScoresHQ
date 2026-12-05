@@ -633,6 +633,9 @@ const basketballMascotAliases = new Map([
   ["Springdale Prep Regional","Springdale Prep"],
   ["Springdale Preparatory School","Springdale Prep"],
   ["St. John's Grey","St. John's Gray"],
+  // These are the same Landover Hills school, but distinct schedule squads.
+  ["New Hope Academy Regional", "New Hope Academy National"],
+  ["New Hope Academy (Landover Hills)", "New Hope Academy National"],
 ]);
 
 const mascotKey = (teamName) => {
@@ -671,6 +674,69 @@ const illustratedBasketballTeams = [
   ["Chesapeake Math & IT Academy South","cmit-south"],
   ["Paul Public Charter International","paul-public-charter"],
   ["Thurgood Marshall Academy","thurgood-marshall"],
+  ["Sojourner Truth Montessori", "sojourner-truth"],
+  ["Maya Angelou Public Charter", "maya-angelou"],
+  ["SEED", "seed-maryland"],
+  ["Fairfax Christian", "fairfax-christian"],
+  ["Fairfax HomeSchool", "fairfax-homeschool"],
+  ["BASIS", "basis-dc"],
+  ["Miller School of Albemarle", "miller-albemarle"],
+  ["Seneca Valley", "seneca-valley"],
+  ["Washington Waldorf", "washington-waldorf"],
+  ["Broadneck", "broadneck"],
+  ["Long Reach", "long-reach"],
+  ["Chopticon", "chopticon"],
+  ["Lackey", "lackey"],
+  ["Severn Run", "severn-run"],
+  ["Decatur", "stephen-decatur"],
+  ["La Plata", "la-plata"],
+  ["Hargrave Military Academy", "hargrave"],
+  ["New Hope Academy National", "new-hope-landover"],
+  ["Evergreen Christian", "evergreen-christian"],
+  ["Stuart Hall", "stuart-hall"],
+  ["Cresset Christian Academy-National", "cresset-christian"],
+  ["Veritas Collegiate Academy", "veritas-collegiate"],
+  ["TPLS Christian Academy", "tpls-christian"],
+  ["Grace Christian School", "grace-christian-va"],
+  ["Dominion", "dominion-sterling"],
+  ["LIFE Male STEAM Academy", "life-male-steam"],
+  ["Nansemond-Suffolk Academy", "nansemond-suffolk"],
+  ["Virginia Episcopal School", "virginia-episcopal"],
+  ["Seton", "seton-manassas"],
+  ["Barrie School", "barrie-school"],
+  ["Covenant Christian Academy", "covenant-harrisburg"],
+  ["Portsmouth Christian", "portsmouth-christian"],
+  ["Berman Hebrew Academy", "berman-hebrew"],
+  ["Grace Christian Academy", "grace-christian-tn"],
+  ["Huntington Expression Prep", "huntington-expression"],
+  ["Rolesville", "rolesville"],
+  ["Elizabeth Seton", "elizabeth-seton"],
+  ["Pikesville", "pikesville"],
+  ["Huntingtown", "huntingtown"],
+  ["Tuscarora", "tuscarora-frederick"],
+  ["Towson", "towson-high"],
+  ["Oak Hill Academy", "oak-hill"],
+  ["Wakefield School", "wakefield-plains"],
+  ["Milford Mill Academy", "milford-mill"],
+  ["City College", "baltimore-city-college"],
+  ["North Cross", "north-cross"],
+  ["Trinity Christian", "trinity-christian-fairfax"],
+  ["Collegium Charter", "collegium-charter"],
+  ["Cannon", "cannon-school"],
+  ["Smith Jewish Day School", "ces-jewish-day"],
+  ["Steward", "steward-school"],
+  ["Catholic", "catholic-virginia-beach"],
+  ["Georgetown Day", "georgetown-day"],
+  ["St. Anne's-Belfield", "st-annes-belfield"],
+  ["Atlantic Shores Christian", "atlantic-shores"],
+  ["Severna Park", "severna-park"],
+  ["Patterson", "patterson-baltimore"],
+  ["Southern", "southern-harwood"],
+  ["Thomas Stone", "thomas-stone"],
+  ["McDonough", "mcdonough-pomfret"],
+  ["Lanham Christian", "lanham-christian"],
+  ["Madeira", "madeira"],
+  ["St. Andrew's Episcopal", "st-andrews-potomac"],
 ];
 
 for (const [team, slug] of illustratedBasketballTeams) {
@@ -684,6 +750,19 @@ for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ..
   scoreMascots[team] ??= makeScoreMark(mark, primary, accent);
   standingsMascots[team] ??= scoreMascots[team];
 }
+
+// Preserve existing marks on other sports and full crests on all team pages.
+const basketballScoreOnlySlugs = new Map([
+  ["KIPP College Prep", "kipp-college-prep"],
+  ["Jackson-Reed", "jackson-reed"],
+  ["Bishop Ireton", "bishop-ireton"],
+  ["KIPP DC Legacy", "kipp-dc-legacy"],
+  ["H.D. Woodson", "hd-woodson"],
+  ["Phelps ACE", "phelps-ace"],
+  ["Digital Pioneers Academy", "digital-pioneers"],
+  ["McKinley Tech", "mckinley-tech"],
+  ["Riverdale Baptist", "riverdale-baptist"],
+]);
 
 // These source files are pixel-traced SVGs with thousands of tiny paths.
 // Decoding them as vectors while they enter the viewport blocks iOS Safari's
@@ -747,8 +826,13 @@ const optimizeHeavyMascot = (mascotPath) => {
 export const getTeamMascot = (teamName = "") =>
   optimizeHeavyMascot(teamMascots[mascotKey(teamName)] || null);
 
-export const getScoreMascot = (teamName = "") =>
-  scoreMascots[mascotKey(teamName)] || null;
+export const getScoreMascot = (teamName = "", sport = "") => {
+  const key = mascotKey(teamName);
+  const basketballSlug = sport === "Basketball" ? basketballScoreOnlySlugs.get(key) : null;
+  return basketballSlug
+    ? `/mascots/optimized/basketball/${basketballSlug}-score-v1.webp`
+    : scoreMascots[key] || null;
+};
 
 export const getStandingsMascot = (teamName = "") =>
   standingsMascots[mascotKey(teamName)] || null;

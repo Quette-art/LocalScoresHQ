@@ -18,7 +18,7 @@ const getInitials = (teamName = "") =>
     .join("")
     .toUpperCase() || "?";
 
-export default function TeamMascot({ teamName, className = "", fallbackColor }) {
+export default function TeamMascot({ teamName, className = "", fallbackColor, sport }) {
   const [failed, setFailed] = useState(false);
   const isStandingsMark = className.includes("footballTeamMark");
   const isScoreMark =
@@ -40,7 +40,7 @@ export default function TeamMascot({ teamName, className = "", fallbackColor }) 
 
   const mascot =
     specialMascot ||
-    (isScoreMark ? getScoreMascot(teamName) : null) ||
+    (isScoreMark ? getScoreMascot(teamName, sport) : null) ||
     (isStandingsMark ? getStandingsMascot(teamName) : null) ||
     getTeamMascot(teamName);
 

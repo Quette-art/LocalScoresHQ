@@ -784,6 +784,7 @@ const GameDetails = ({
           ) : (
             <TeamMascot
               teamName={teamName}
+              sport={localGame.sport}
               className={`game-details-team-logo game-details-team-logo-${side}`}
             />
           )}
