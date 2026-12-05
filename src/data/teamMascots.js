@@ -609,7 +609,27 @@ const regionalPlayoffMarks = [
   ["Eleanor Roosevelt", "ER", "Raiders", "#235481", "#a8ddfc"],
 ];
 
-for (const [team, mark, mascot, primary, accent] of regionalPlayoffMarks) {
+// Original LocalScoresHQ basketball artwork, not official school logos.
+const basketballMarks = [
+  ["DC International", "DCI", "Dragons", "#315caa", "#eef4ff"],
+  ["E.L. Haynes", "ELH", "Mountain Lions", "#2352a4", "#f7c754"],
+  ["Idea", "ID", "Timberwolves", "#33363c", "#d6d9df"],
+  ["College Park Academy", "CPA", "Phoenix", "#ab2637", "#ffd561"],
+  ["Model Secondary School for the Deaf", "MS", "Eagles", "#314c8b", "#ff9090"],
+];
+
+const basketballMascotAliases = new Map([
+  ["KIPP DC Legacy College Prep", "KIPP DC Legacy"],
+  ["Phelps", "Phelps ACE"],
+  ["IDEA", "Idea"],
+]);
+
+const mascotKey = (teamName) => {
+  const name = teamName.trim();
+  return basketballMascotAliases.get(name) ?? name;
+};
+
+for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ...basketballMarks]) {
   teamMascots[team] ??= makeCrest(mark, mascot, primary, accent);
   scoreMascots[team] ??= makeScoreMark(mark, primary, accent);
   standingsMascots[team] ??= scoreMascots[team];
@@ -675,12 +695,12 @@ const optimizeHeavyMascot = (mascotPath) => {
 };
 
 export const getTeamMascot = (teamName = "") =>
-  optimizeHeavyMascot(teamMascots[teamName.trim()] || null);
+  optimizeHeavyMascot(teamMascots[mascotKey(teamName)] || null);
 
 export const getScoreMascot = (teamName = "") =>
-  scoreMascots[teamName.trim()] || null;
+  scoreMascots[mascotKey(teamName)] || null;
 
 export const getStandingsMascot = (teamName = "") =>
-  standingsMascots[teamName.trim()] || null;
+  standingsMascots[mascotKey(teamName)] || null;
 
 export default teamMascots;
