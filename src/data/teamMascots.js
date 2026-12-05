@@ -630,7 +630,7 @@ const mascotKey = (teamName) => {
 
 // Original LocalScoresHQ mascot artwork, not the school's official logo.
 teamMascots["DC International"] = "/mascots/optimized/dc-international-dragons-v1.webp";
-scoreMascots["DC International"] = "/mascots/optimized/dc-international-dragons-score-v1.webp";
+scoreMascots["DC International"] = "/mascots/optimized/dc-international-dci-score-v2.webp";
 standingsMascots["DC International"] = scoreMascots["DC International"];
 
 for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ...basketballMarks]) {
