@@ -621,6 +621,18 @@ const basketballMascotAliases = new Map([
   ["KIPP DC Legacy College Prep", "KIPP DC Legacy"],
   ["Phelps", "Phelps ACE"],
   ["IDEA", "Idea"],
+  ["Columbia Heights Educational Campus","Bell"],
+  ["Columbia Heights Education Campus","Bell"],
+  ["Bell Multicultural High School","Bell"],
+  ["Washington Latin","Washington Latin Public Charter School"],
+  ["Washington Latin PCS","Washington Latin Public Charter School"],
+  ["Washington Leadership Academy","Washington Leadership"],
+  ["Benjamin Banneker Academic High School","Banneker"],
+  ["School Without Walls High School","School Without Walls"],
+  ["Bard High School Early College (DC)","Bard"],
+  ["Springdale Prep Regional","Springdale Prep"],
+  ["Springdale Preparatory School","Springdale Prep"],
+  ["St. John's Grey","St. John's Gray"],
 ]);
 
 const mascotKey = (teamName) => {
@@ -632,6 +644,40 @@ const mascotKey = (teamName) => {
 teamMascots["DC International"] = "/mascots/optimized/dc-international-dragons-v1.webp";
 scoreMascots["DC International"] = "/mascots/optimized/dc-international-dci-score-v2.webp";
 standingsMascots["DC International"] = scoreMascots["DC International"];
+
+// Original LocalScoresHQ art: full team crest and a separate compact game mark.
+const illustratedBasketballTeams = [
+  ["E.L. Haynes","el-haynes"],
+  ["Idea","idea"],
+  ["College Park Academy","college-park-academy"],
+  ["Model Secondary School for the Deaf","mssd"],
+  ["School Without Walls","school-without-walls"],
+  ["Washington Latin Public Charter School","washington-latin"],
+  ["Bard","bard"],
+  ["Banneker","banneker"],
+  ["SEED DC","seed-dc"],
+  ["John R. Thompson Jr.","thompson"],
+  ["Washington Leadership","washington-leadership"],
+  ["Virginia Academy","virginia-academy"],
+  ["Capital City Public Charter School","capital-city"],
+  ["Westlake","westlake"],
+  ["Springdale Prep","springdale-prep"],
+  ["International High School at Largo","international-largo"],
+  ["Friendship Tech Prep Academy","friendship-tech-prep"],
+  ["Girls Global Academy","girls-global"],
+  ["St. Anselm's Abbey","st-anselms"],
+  ["Richard Wright Public Charter School","richard-wright"],
+  ["Chesapeake Math & IT Academy North","cmit-north"],
+  ["Chesapeake Math & IT Academy South","cmit-south"],
+  ["Paul Public Charter International","paul-public-charter"],
+  ["Thurgood Marshall Academy","thurgood-marshall"],
+];
+
+for (const [team, slug] of illustratedBasketballTeams) {
+  teamMascots[team] = `/mascots/optimized/basketball/${slug}-crest-v1.webp`;
+  scoreMascots[team] = `/mascots/optimized/basketball/${slug}-score-v1.webp`;
+  standingsMascots[team] = scoreMascots[team];
+}
 
 for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ...basketballMarks]) {
   teamMascots[team] ??= makeCrest(mark, mascot, primary, accent);
