@@ -28,8 +28,25 @@ test("school branding aliases preserve separate squads and similarly named schoo
   assert.notEqual(getTeamMascot("Grace Christian School"), getTeamMascot("Grace Christian Academy"));
 });
 
-test("new compact basketball marks do not replace other sports' existing marks", () => {
-  assert.equal(getScoreMascot("Jackson-Reed", "Football"), null);
-  assert.match(getScoreMascot("Jackson-Reed", "Basketball"), /jackson-reed-score-v1\.webp$/);
+test("the compact marks are reused on football cards without replacing team crests", () => {
+  const teams = ["KIPP College Prep", "Jackson-Reed", "KIPP DC Legacy", "McKinley Tech",
+    "Phelps ACE", "Riverdale Baptist", "Digital Pioneers Academy", "Bishop Ireton", "H.D. Woodson"];
+  for (const team of teams) {
+    const scoreMark = getScoreMascot(team, "Football");
+    assert.ok(scoreMark);
+    assert.equal(scoreMark, getScoreMascot(team, "Basketball"));
+    assert.notEqual(scoreMark, getTeamMascot(team));
+    assert.equal(getScoreMascot(team, "Soccer"), null);
+    assert.ok(existsSync(new URL(`../public${scoreMark}`, import.meta.url)), scoreMark);
+  }
   assert.match(getTeamMascot("Jackson-Reed"), /optimized\/jackson-reed\.webp$/);
+});
+
+test("football aliases use the shared art without combining distinct schools", () => {
+  for (const [football, basketball] of [["Milford Mill", "Milford Mill Academy"], ["SEED School", "SEED"]]) {
+    assert.ok(getTeamMascot(football));
+    assert.equal(getTeamMascot(football), getTeamMascot(basketball));
+    assert.equal(getScoreMascot(football, "Football"), getScoreMascot(basketball, "Basketball"));
+  }
+  assert.notEqual(getTeamMascot("SEED School"), getTeamMascot("SEED DC"));
 });
