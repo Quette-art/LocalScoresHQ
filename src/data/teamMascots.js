@@ -611,7 +611,6 @@ const regionalPlayoffMarks = [
 
 // Original LocalScoresHQ basketball artwork, not official school logos.
 const basketballMarks = [
-  ["DC International", "DCI", "Dragons", "#315caa", "#eef4ff"],
   ["E.L. Haynes", "ELH", "Mountain Lions", "#2352a4", "#f7c754"],
   ["Idea", "ID", "Timberwolves", "#33363c", "#d6d9df"],
   ["College Park Academy", "CPA", "Phoenix", "#ab2637", "#ffd561"],
@@ -628,6 +627,11 @@ const mascotKey = (teamName) => {
   const name = teamName.trim();
   return basketballMascotAliases.get(name) ?? name;
 };
+
+// Original LocalScoresHQ mascot artwork, not the school's official logo.
+teamMascots["DC International"] = "/mascots/optimized/dc-international-dragons-v1.webp";
+scoreMascots["DC International"] = "/mascots/optimized/dc-international-dragons-score-v1.webp";
+standingsMascots["DC International"] = scoreMascots["DC International"];
 
 for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ...basketballMarks]) {
   teamMascots[team] ??= makeCrest(mark, mascot, primary, accent);
