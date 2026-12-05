@@ -674,6 +674,9 @@ const illustratedBasketballTeams = [
   ["Chesapeake Math & IT Academy South","cmit-south"],
   ["Paul Public Charter International","paul-public-charter"],
   ["Thurgood Marshall Academy","thurgood-marshall"],
+];
+
+const mascotFirstBasketballTeams = [
   ["Sojourner Truth Montessori", "sojourner-truth"],
   ["Maya Angelou Public Charter", "maya-angelou"],
   ["SEED", "seed-maryland"],
@@ -739,10 +742,12 @@ const illustratedBasketballTeams = [
   ["St. Andrew's Episcopal", "st-andrews-potomac"],
 ];
 
-for (const [team, slug] of illustratedBasketballTeams) {
-  teamMascots[team] = `/mascots/optimized/basketball/${slug}-crest-v1.webp`;
-  scoreMascots[team] = `/mascots/optimized/basketball/${slug}-score-v1.webp`;
-  standingsMascots[team] = scoreMascots[team];
+for (const [teams, version] of [[illustratedBasketballTeams, 1], [mascotFirstBasketballTeams, 2]]) {
+  for (const [team, slug] of teams) {
+    teamMascots[team] = `/mascots/optimized/basketball/${slug}-crest-v${version}.webp`;
+    scoreMascots[team] = `/mascots/optimized/basketball/${slug}-score-v${version}.webp`;
+    standingsMascots[team] = scoreMascots[team];
+  }
 }
 
 for (const [team, mark, mascot, primary, accent] of [...regionalPlayoffMarks, ...basketballMarks]) {
@@ -848,7 +853,7 @@ export const getScoreMascot = (teamName = "", sport = "") => {
   const key = mascotKey(teamName);
   const basketballSlug = sport === "Basketball" ? basketballScoreOnlySlugs.get(key) : null;
   return basketballSlug
-    ? `/mascots/optimized/basketball/${basketballSlug}-score-v1.webp`
+    ? `/mascots/optimized/basketball/${basketballSlug}-score-v${key === "Riverdale Baptist" ? 1 : 2}.webp`
     : scoreMascots[key] || null;
 };
 

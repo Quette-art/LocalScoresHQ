@@ -30,6 +30,20 @@ test("school branding aliases preserve separate squads and similarly named schoo
 
 test("new compact basketball marks do not replace other sports' existing marks", () => {
   assert.equal(getScoreMascot("Jackson-Reed", "Football"), null);
-  assert.match(getScoreMascot("Jackson-Reed", "Basketball"), /jackson-reed-score-v1\.webp$/);
+  assert.match(getScoreMascot("Jackson-Reed", "Basketball"), /jackson-reed-score-v2\.webp$/);
   assert.match(getTeamMascot("Jackson-Reed"), /optimized\/jackson-reed\.webp$/);
+});
+
+
+test("mascot-first rebrand replaces the generic shields on both basketball screens", () => {
+  for (const [team, slug] of [
+    ["Dominion", "dominion-sterling"], ["LIFE Male STEAM Academy", "life-male-steam"],
+    ["Nansemond-Suffolk Academy", "nansemond-suffolk"],
+  ]) {
+    assert.ok(getTeamMascot(team).endsWith(`${slug}-crest-v2.webp`));
+    assert.ok(getScoreMascot(team, "Basketball").endsWith(`${slug}-score-v2.webp`));
+  }
+  assert.ok(getScoreMascot("John R. Thompson Jr.", "Basketball").endsWith("thompson-score-v1.webp"));
+  assert.ok(getScoreMascot("DC International", "Basketball").endsWith("dc-international-dci-score-v2.webp"));
+  assert.ok(getScoreMascot("Riverdale Baptist", "Basketball").endsWith("riverdale-baptist-score-v1.webp"));
 });
