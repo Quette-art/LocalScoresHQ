@@ -15,10 +15,11 @@ if (!secret) {
 }
 
 await runPushScheduleSync(async () => {
-const [{ games }, { getFirebaseAdmin }, { sendFavoritePush }] = await Promise.all([
+const [{ games }, { getFirebaseAdmin }, { sendFavoritePush }, { confirmedVarsityBasketball2026 }] = await Promise.all([
   import("../src/data/games.js"),
   import("../server/firebaseAdmin.js"),
   import("../server/pushNotifications.js"),
+  import("../src/data/confirmedVarsityBasketball2026.js"),
 ]);
 
 const { db, FieldValue } = getFirebaseAdmin();
@@ -88,6 +89,8 @@ const sendScheduleChange = async (before, after) => {
   });
 };
 
+// Bulk schedule backfill is silent on first appearance. Later changes and finals still alert.
+const silentInitialImports = new Set(confirmedVarsityBasketball2026.map(({ id }) => id));
 let sentTotal = 0;
 let alertCount = 0;
 
@@ -117,6 +120,7 @@ for (const [id, after] of Object.entries(current)) {
     sentTotal += Number(result.sent || 0);
     alertCount += 1;
   } else if (kind === "added") {
+    if (silentInitialImports.has(id)) continue;
     const result = await sendFavoritePush({
       game: after,
       title: "New game added",
