@@ -1,6 +1,27 @@
 // Kickoffs use America/New_York. Blank scores are intentional.
 export const playoffRoundTwo2026 = [
   {
+    "id": "fb-2026-12-05-friendship-collegiate-dunbar",
+    "date": "2026-12-05",
+    "time": "1:00 PM",
+    "team1": "Friendship Collegiate",
+    "team2": "Dunbar",
+    "location": "Greene Stadium, Howard University",
+    "notes": "DCSAA Class AA state championship. Friendship Collegiate won 56–0. Final score reported by 2N6 Sports in the supplied Instagram screenshot. The MaxPreps tournament bracket lists the date, kickoff and venue: https://www.maxpreps.com/tournament/IaeK6fTzAkC36CLaWsy2Dg/Meh1BuuwJkSMzM40Y0yNrA/football-26/2026-dcsaa-football-state-tournament-class-aa.htm.",
+    "sourceUrl": "https://www.instagram.com/2n6sports/",
+    "sourceTier": "Local sports report (user-supplied screenshot)",
+    "sport": "Football",
+    "division": "Varsity",
+    "ageGroup": "Varsity",
+    "score1": 56,
+    "score2": 0,
+    "scheduleStatus": "Final",
+    "verificationStatus": "Published",
+    "subjectToChange": false,
+    "lastChecked": "2026-12-05",
+    "status": "Final"
+  },
+  {
     "id": "fb-2026-12-04-quince-orchard-flowers",
     "date": "2026-12-04",
     "time": "4:00 PM",
