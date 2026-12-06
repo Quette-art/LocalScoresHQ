@@ -15,6 +15,9 @@ const displayName = {
   "Columbia Heights Educational Campus": "Columbia Heights EC",
   "Maya Angelou Public Charter": "Maya Angelou PCS",
   "Model Secondary School for the Deaf": "MSSD",
+  "LIFE Male STEAM Academy": "LIFE Male STEAM",
+  "KIPP DC Legacy College Prep": "KIPP DC Legacy",
+  "The Lab School of Washington": "The Lab School",
 };
 
 function loadLogo(src) {
@@ -34,7 +37,7 @@ function loadLogo(src) {
   });
 }
 
-export async function createScoreboardPng(board) {
+export async function createScoreboardJpeg(board) {
   if (!board.shown || board.shown > SCOREBOARD_SLIDE_LIMIT) throw new Error("Invalid scoreboard slide");
   const names = [...new Set(board.groups.flatMap(g => g.games.flatMap(x => [x.team1, x.team2])))];
   const logos = new Map(await Promise.all(names.map(async name => {
@@ -44,13 +47,22 @@ export async function createScoreboardPng(board) {
     return [name, image || (main && fallback !== main ? await loadLogo(fallback) : null)];
   })));
 
-  const two = board.shown > 5;
+  const two = board.shown > 4;
   const cols = two ? 2 : 1;
-  const rowHeight = two ? 116 : board.shown <= 4 ? 151 : 125;
-  const side = 62;
+  const side = 54;
   const gap = 16;
+  const firstGroupY = 314;
+  const footer = H - 92;
+  const groupHeadingHeight = 58;
+  const totalRows = board.groups.reduce((sum, group) => sum + Math.ceil(group.games.length / cols), 0);
+  const rowHeight = Math.min(232, Math.floor(
+    (footer - 34 - firstGroupY - board.groups.length * groupHeadingHeight) / totalRows,
+  ) - gap);
+  const scoreSize = two ? 48 : 58;
+  const logoSize = Math.min(two ? 47 : 57, Math.floor(rowHeight * 0.29));
+  const nameSize = two ? 34 : 45;
   const cardWidth = (W - side * 2 - (cols - 1) * gap) / cols;
-  const groupHeight = ({ games }) => 60 + Math.ceil(games.length / cols) * (rowHeight + gap);
+  const groupHeight = ({ games }) => groupHeadingHeight + Math.ceil(games.length / cols) * (rowHeight + gap);
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -131,10 +143,10 @@ export async function createScoreboardPng(board) {
     : board.total + (board.total === 1 ? " GAME" : " GAMES") + "  /  " + board.finals + (board.finals === 1 ? " FINAL" : " FINALS");
   text(label, side, 268, 24, GOLD, 800);
 
-  let y = 318;
+  let y = firstGroupY;
   for (const group of board.groups) {
-    text(group.label.toUpperCase(), side, y + 16, 25, GOLD, 850);
-    const line = side + 245;
+    text(group.label.toUpperCase(), side, y + 16, 28, GOLD, 850);
+    const line = side + 265;
     ctx.fillStyle = "rgba(244,200,104,.28)";
     ctx.fillRect(line, y + 16, W - side - line, 1);
     for (let i = 0; i < group.games.length; i++) {
@@ -143,23 +155,22 @@ export async function createScoreboardPng(board) {
       const cy = y + 45 + Math.floor(i / cols) * (rowHeight + gap);
       box(cx, cy, cardWidth, rowHeight, 17, "#142238", g.final ? "#4d4332" : "#2a3b51");
       const status = g.label.toUpperCase();
-      text(status, cx + 16, cy + 20, 17, g.final ? GOLD : MUTED, 850);
-      const spaced = rowHeight > 130;
-      const yy = spaced ? [63, 111] : [55, 95];
-      const logoSize = spaced ? 39 : 32;
+      text(status, cx + 18, cy + 21, 19, g.final ? GOLD : MUTED, 850);
+      const yy = [0.44, 0.77].map(ratio => Math.round(rowHeight * ratio));
+      ctx.font = "900 " + scoreSize + "px " + font;
+      const scoreWidth = g.final ? Math.max(ctx.measureText(g.score1).width, ctx.measureText(g.score2).width) + 16 : 0;
       for (const [j, name] of [g.team1, g.team2].entries()) {
         const ry = cy + yy[j];
-        logo(name, cx + 16, ry - logoSize / 2, logoSize);
-        const nameX = cx + 16 + logoSize + 11;
-        fit(displayName[name] || name, nameX, ry, cx + cardWidth - (g.final ? 74 : 16) - nameX,
-          two ? 26 : spaced ? 36 : 30, two ? 19 : 23, WHITE);
-        if (g.final) text(j === 0 ? g.score1 : g.score2, cx + cardWidth - 18, ry,
-          two ? 32 : 39, GOLD, 900, "right");
+        logo(name, cx + 18, ry - logoSize / 2, logoSize);
+        const nameX = cx + 18 + logoSize + 12;
+        fit(displayName[name] || name, nameX, ry, cx + cardWidth - 19 - scoreWidth - nameX,
+          nameSize, two ? 22 : 26, WHITE);
+        if (g.final) text(j === 0 ? g.score1 : g.score2, cx + cardWidth - 19, ry,
+          scoreSize, GOLD, 900, "right");
       }
     }
     y += groupHeight(group);
   }
-  const footer = H - 92;
   ctx.fillStyle = "rgba(244,200,104,.48)";
   ctx.fillRect(side, footer, W - 2 * side, 1);
   text("LOCALSCORESHQ.COM", side, footer + 43, 25, GOLD, 850);
@@ -167,6 +178,6 @@ export async function createScoreboardPng(board) {
     W - side, footer + 43, 20, MUTED, 750, "right");
 
   return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG unavailable")), "image/png");
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("JPEG unavailable")), "image/jpeg", 0.96);
   });
 }

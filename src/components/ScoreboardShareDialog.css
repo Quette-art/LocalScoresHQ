@@ -87,11 +87,11 @@ button.daily-share-trigger:focus-visible { outline: 2px solid #5ebeff; outline-o
   overscroll-behavior: contain;
   text-align: center;
 }
-.daily-share-preview img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.daily-share-preview img { -webkit-touch-callout: default; display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .daily-share-preview p { color: #afc0d5; font-size: .95rem; margin: 0; padding: 42px 15px; }
 .daily-share-footer { background: #101b2b; padding: 12px 18px 10px; }
 .daily-share-actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
-.daily-share-actions button { font-size: .9rem; min-height: 46px; }
+.daily-share-actions button { font-size: .86rem; min-height: 46px; padding-inline: 7px; }
 .daily-share-actions .daily-share-primary { background: #f5cf77; border-color: #ffda8c; color: #1d2430; }
 .daily-share-help { color: #afc0d5; font-size: .77rem; margin: 8px 0 0; text-align: center; }
 .daily-share-pages {

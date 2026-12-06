@@ -48,7 +48,7 @@ export function makeShareScoreboard(games, date, { finalsOnly = false } = {}) {
 // splitting dense dates rather than scaling a full night of games down.
 export const SCOREBOARD_SLIDE_WIDTH = 1080;
 export const SCOREBOARD_SLIDE_HEIGHT = 1350;
-export const SCOREBOARD_SLIDE_LIMIT = 10;
+export const SCOREBOARD_SLIDE_LIMIT = 9;
 
 export function makeScoreboardSlides(board) {
   const ordered = board.groups.flatMap(group => group.games.map(game => ({ label: group.label, game })));
@@ -63,4 +63,13 @@ export function makeScoreboardSlides(board) {
     });
     return { ...board, shown: subset.length, groups, slideNumber: index + 1, slideCount };
   });
+}
+
+// The browser may offer the system's Photos action, but only the user can
+// choose it. Sharing completion does not establish that the photo was saved.
+export async function openScoreboardPhotoShare(file, device = globalThis.navigator) {
+  const data = { files: [file] };
+  if (!device?.share || !device.canShare?.(data)) return false;
+  await device.share(data);
+  return true;
 }

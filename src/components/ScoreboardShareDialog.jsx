@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, ImageUp, X } from "lucide-react";
-import { makeShareScoreboard, makeScoreboardSlides, scoreboardShareDate,
+import { makeShareScoreboard, makeScoreboardSlides, openScoreboardPhotoShare, scoreboardShareDate,
   SCOREBOARD_SLIDE_WIDTH, SCOREBOARD_SLIDE_HEIGHT } from "../scoreboardShare.js";
 import "./ScoreboardShareDialog.css";
 
@@ -18,7 +18,7 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
   const slide = slides[index];
   const multiple = slides.length > 1;
   const suffix = multiple ? "-Slide-" + String(index + 1).padStart(2, "0") : "";
-  const filename = "LocalScoresHQ-Basketball-" + date + (finalsOnly ? "-Finals" : "") + suffix + ".png";
+  const filename = "LocalScoresHQ-Basketball-" + date + (finalsOnly ? "-Finals" : "") + suffix + ".jpg";
   const current = rendered?.slide === slide ? rendered : null;
 
   useEffect(() => {
@@ -32,8 +32,8 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
     if (preview.current) preview.current.scrollTop = 0;
     let active = true;
     let url;
-    import("../scoreboardShareGraphic.js").then(({ createScoreboardPng }) =>
-      createScoreboardPng(slide)
+    import("../scoreboardShareGraphic.js").then(({ createScoreboardJpeg }) =>
+      createScoreboardJpeg(slide)
     ).then(blob => {
       if (!active) return;
       url = URL.createObjectURL(blob);
@@ -61,7 +61,7 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
     setNotice("");
   }
 
-  function saveImage() {
+  function downloadImage() {
     if (!current) return;
     const link = document.createElement("a");
     link.href = current.url;
@@ -72,19 +72,18 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
     setNotice(multiple ? `Slide ${index + 1} download started.` : "Image download started.");
   }
 
-  async function shareImage() {
+  async function saveToPhotos() {
     if (!current) return;
+    const fallback = "No Save Image option? Touch and hold the picture, or download the JPG and use Share → Save Image in Files.";
+    setNotice("Choose Save Image in your iPhone’s share sheet to add it to Photos.");
     try {
-      const data = { files: [new File([current.blob], filename, { type: "image/png" })] };
-      // Reuse the ready PNG so the share sheet opens on the user's tap.
-      if (navigator.share && navigator.canShare?.(data)) {
-        await navigator.share(data);
-        return;
-      }
+      const file = new File([current.blob], filename, { type: "image/jpeg" });
+      // Pass the already-rendered image during the original tap.
+      if (await openScoreboardPhotoShare(file)) return;
     } catch (err) {
       if (err?.name === "AbortError") return;
     }
-    saveImage();
+    setNotice(fallback);
   }
 
   const dateLabel = scoreboardShareDate(date);
@@ -144,14 +143,14 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
         </div>
         <footer className="daily-share-footer">
           <div className="daily-share-actions">
-            <button type="button" className="daily-share-primary" onClick={shareImage} disabled={!current}>
-              <ImageUp size={19} aria-hidden="true" /> {multiple ? "Share slide" : "Share image"}
+            <button type="button" className="daily-share-primary" onClick={saveToPhotos} disabled={!current}>
+              <ImageUp size={19} aria-hidden="true" /> Save to Photos
             </button>
-            <button type="button" onClick={saveImage} disabled={!current}>
-              <Download size={19} aria-hidden="true" /> Save PNG
+            <button type="button" onClick={downloadImage} disabled={!current}>
+              <Download size={19} aria-hidden="true" /> Download JPG
             </button>
           </div>
-          <p className="daily-share-help" aria-live="polite">{notice || (multiple ? "Save each 4:5 slide, then post them together as an Instagram carousel." : "4:5 portrait · 1080 × 1350 · Instagram feed")}</p>
+          <p className="daily-share-help" aria-live="polite">{notice || (multiple ? "On iPhone, choose Save Image for each slide. Post the slides together as a carousel." : "On iPhone, choose Save Image in the share sheet. 4:5 portrait.")}</p>
         </footer>
       </div>
     </dialog>
