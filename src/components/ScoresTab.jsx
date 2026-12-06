@@ -1,3 +1,5 @@
+import { ImageUp } from "lucide-react";
+import ScoreboardShareDialog from "./ScoreboardShareDialog.jsx";
 import { resultValue } from "../dashboardUtils.js";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -109,6 +111,7 @@ export default function ScoresTab({
   openGameDetails,
   isAdmin,
 }) {
+  const [shareSelection, setShareSelection] = useState("");
   const [requestedDate, setRequestedDate] = useState("");
   const [divisionFilter, setDivisionFilter] = useState("ALL");
   const [regionFilter, setRegionFilter] = useState("ALL");
@@ -129,6 +132,7 @@ export default function ScoresTab({
   useEffect(() => {
     setRequestedDate("");
     setDivisionFilter("ALL");
+    setShareSelection("");
   }, [selectedSport, regionFilter]);
   const [selectedGame, setSelectedGame] = useState(null);
   const [team1Score, setTeam1Score] = useState("");
@@ -658,6 +662,25 @@ export default function ScoresTab({
           </button>
         ))}
       </div>
+
+      {selectedSport === "Basketball" && filteredGames.length > 0 && (
+        <div className="daily-share-bar">
+          <button
+            type="button"
+            className="daily-share-trigger"
+            onClick={() => setShareSelection(selectedDate + "|" + divisionFilter)}
+          >
+            <ImageUp size={17} aria-hidden="true" /> Share scoreboard
+          </button>
+          {shareSelection === selectedDate + "|" + divisionFilter && (
+            <ScoreboardShareDialog
+              date={selectedDate}
+              games={filteredGames}
+              onClose={() => setShareSelection("")}
+            />
+          )}
+        </div>
+      )}
 
       {isAdmin && (
         <div
