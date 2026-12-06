@@ -81,10 +81,10 @@ export default function ScoreboardShareDialog({ date, games, onClose }) {
         <header className="daily-share-head">
           <div>
             <p className="daily-share-kicker">BASKETBALL</p>
-            <h2 id="daily-share-title">Share scoreboard</h2>
+            <h2 id="daily-share-title">Daily Wrap</h2>
             <p className="daily-share-date">{dateLabel}</p>
           </div>
-          <button type="button" className="daily-share-close" aria-label="Close scoreboard preview" onClick={close} autoFocus>
+          <button type="button" className="daily-share-close" aria-label="Close Daily Wrap" onClick={close} autoFocus>
             <X size={22} aria-hidden="true" />
           </button>
         </header>

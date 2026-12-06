@@ -626,6 +626,31 @@ export default function ScoresTab({
         </div>
       )}
 
+      {selectedSport === "Basketball" && filteredGames.length > 0 && (
+        <div className="daily-share-bar">
+          <span className="daily-share-bar-label">
+            Scores for {new Date(selectedDate + "T12:00:00Z").toLocaleDateString("en-US", {
+              month: "short", day: "numeric", timeZone: "UTC",
+            })}
+          </span>
+          <button
+            type="button"
+            className="daily-share-trigger"
+            aria-haspopup="dialog"
+            onClick={() => setShareSelection(selectedDate + "|" + divisionFilter)}
+          >
+            <ImageUp size={17} aria-hidden="true" /> Daily Wrap
+          </button>
+          {shareSelection === selectedDate + "|" + divisionFilter && (
+            <ScoreboardShareDialog
+              date={selectedDate}
+              games={filteredGames}
+              onClose={() => setShareSelection("")}
+            />
+          )}
+        </div>
+      )}
+
       {selectedSport === "Basketball" && (
         <div className="scores-region-filter scores-basketball-filter" role="group" aria-label="Filter basketball by division">
           {["ALL", "Boys Varsity", "Girls Varsity"].map((division) => (
@@ -663,24 +688,6 @@ export default function ScoresTab({
         ))}
       </div>
 
-      {selectedSport === "Basketball" && filteredGames.length > 0 && (
-        <div className="daily-share-bar">
-          <button
-            type="button"
-            className="daily-share-trigger"
-            onClick={() => setShareSelection(selectedDate + "|" + divisionFilter)}
-          >
-            <ImageUp size={17} aria-hidden="true" /> Share scoreboard
-          </button>
-          {shareSelection === selectedDate + "|" + divisionFilter && (
-            <ScoreboardShareDialog
-              date={selectedDate}
-              games={filteredGames}
-              onClose={() => setShareSelection("")}
-            />
-          )}
-        </div>
-      )}
 
       {isAdmin && (
         <div
