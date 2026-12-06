@@ -1,5 +1,6 @@
 import { runPushScheduleSync } from "./pushSyncBuildPolicy.mjs";
-import { classifyGameNotification } from "../src/notificationPolicy.js";
+import { classifyGameNotification, hasFinalScore } from "../src/notificationPolicy.js";
+import { matchesSilentDecemberBackfill } from "../src/data/basketballFinalsDec4to5.js";
 
 // Preview builds must not update the live snapshot or send subscriber alerts.
 if (process.env.VERCEL_ENV === "preview") {
@@ -101,6 +102,8 @@ for (const [id, after] of Object.entries(current)) {
   // One publish = one game alert. New finals and score corrections take
   // priority over a date/time/location edit included in that same publish.
   if (kind === "score") {
+    // Do not push stale finals on the first publish; future corrections still notify.
+    if (!hasFinalScore(before) && matchesSilentDecemberBackfill(after)) continue;
     const result = await sendFavoritePush({
       game: after,
       title: "Final score",
