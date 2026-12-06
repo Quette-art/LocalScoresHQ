@@ -43,3 +43,24 @@ export function makeShareScoreboard(games, date, { finalsOnly = false } = {}) {
   });
   return { date, finalsOnly, total: all.length, finals, groups, shown: shown.length };
 }
+
+// Instagram feed slides use a fixed portrait canvas. Keep score text readable by
+// splitting dense dates rather than scaling a full night of games down.
+export const SCOREBOARD_SLIDE_WIDTH = 1080;
+export const SCOREBOARD_SLIDE_HEIGHT = 1350;
+export const SCOREBOARD_SLIDE_LIMIT = 10;
+
+export function makeScoreboardSlides(board) {
+  const ordered = board.groups.flatMap(group => group.games.map(game => ({ label: group.label, game })));
+  const slideCount = Math.ceil(ordered.length / SCOREBOARD_SLIDE_LIMIT);
+  if (!slideCount) return [];
+  const perSlide = Math.ceil(ordered.length / slideCount);
+  return Array.from({ length: slideCount }, (_, index) => {
+    const subset = ordered.slice(index * perSlide, (index + 1) * perSlide);
+    const groups = board.groups.flatMap(({ label }) => {
+      const games = subset.filter(row => row.label === label).map(row => row.game);
+      return games.length ? [{ label, games }] : [];
+    });
+    return { ...board, shown: subset.length, groups, slideNumber: index + 1, slideCount };
+  });
+}

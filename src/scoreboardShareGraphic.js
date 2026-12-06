@@ -1,10 +1,10 @@
 import { getScoreMascot, getTeamMascot } from "./data/teamMascots.js";
-import { scoreboardShareDate } from "./scoreboardShare.js";
+import { scoreboardShareDate, SCOREBOARD_SLIDE_HEIGHT as H, SCOREBOARD_SLIDE_WIDTH as W,
+  SCOREBOARD_SLIDE_LIMIT } from "./scoreboardShare.js";
 
 const GOLD = "#f4c868";
 const WHITE = "#f6f8fe";
 const MUTED = "#a6b8ce";
-const W = 1080;
 const font = "system-ui, -apple-system, BlinkMacSystemFont, sans-serif";
 
 const displayName = {
@@ -35,7 +35,7 @@ function loadLogo(src) {
 }
 
 export async function createScoreboardPng(board) {
-  if (!board.shown) throw new Error("No games to export");
+  if (!board.shown || board.shown > SCOREBOARD_SLIDE_LIMIT) throw new Error("Invalid scoreboard slide");
   const names = [...new Set(board.groups.flatMap(g => g.games.flatMap(x => [x.team1, x.team2])))];
   const logos = new Map(await Promise.all(names.map(async name => {
     const main = getScoreMascot(name, "Basketball");
@@ -44,30 +44,26 @@ export async function createScoreboardPng(board) {
     return [name, image || (main && fallback !== main ? await loadLogo(fallback) : null)];
   })));
 
-  const two = board.shown > 7;
+  const two = board.shown > 5;
   const cols = two ? 2 : 1;
-  const rowHeight = two ? 127 : board.shown <= 4 ? 151 : 125;
+  const rowHeight = two ? 116 : board.shown <= 4 ? 151 : 125;
   const side = 62;
-  const gap = 19;
+  const gap = 16;
   const cardWidth = (W - side * 2 - (cols - 1) * gap) / cols;
   const groupHeight = ({ games }) => 60 + Math.ceil(games.length / cols) * (rowHeight + gap);
-  const height = Math.max(1350, 316 + board.groups.reduce((n, g) => n + groupHeight(g), 0) + 123);
-  // Cap raster dimensions for mobile canvases while retaining every matchup.
-  const scale = Math.min(1, 4096 / height);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(W * scale);
-  canvas.height = Math.floor(height * scale);
+  canvas.width = W;
+  canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
-  ctx.scale(scale, scale);
   ctx.textBaseline = "middle";
 
-  const bg = ctx.createLinearGradient(0, 0, W, height);
+  const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#172b46");
   bg.addColorStop(0.55, "#0b1526");
   bg.addColorStop(1, "#080f1c");
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, height);
+  ctx.fillRect(0, 0, W, H);
 
   // Faint half-court lines behind the header and cards.
   ctx.strokeStyle = "rgba(244,200,104,.18)";
@@ -128,7 +124,7 @@ export async function createScoreboardPng(board) {
   }
 
   text("LOCALSCORESHQ", side + 47, 69, 26, GOLD, 850);
-  text(board.finalsOnly ? "BASKETBALL FINALS" : "BASKETBALL SCOREBOARD", side, 143, 63, WHITE, 900);
+  fit(board.finalsOnly ? "BASKETBALL FINALS" : "BASKETBALL SCOREBOARD", side, 143, W - side * 2, 63, 45, WHITE);
   text(scoreboardShareDate(board.date), side, 214, 34, WHITE, 650);
   const label = board.finalsOnly
     ? board.finals + (board.finals === 1 ? " FINAL" : " FINALS")
@@ -163,11 +159,12 @@ export async function createScoreboardPng(board) {
     }
     y += groupHeight(group);
   }
-  const footer = height - 92;
+  const footer = H - 92;
   ctx.fillStyle = "rgba(244,200,104,.48)";
   ctx.fillRect(side, footer, W - 2 * side, 1);
   text("LOCALSCORESHQ.COM", side, footer + 43, 25, GOLD, 850);
-  text("SCORES  /  SCHEDULES", W - side, footer + 43, 20, MUTED, 750, "right");
+  text(board.slideCount > 1 ? `SLIDE ${board.slideNumber} / ${board.slideCount}` : "SCORES  /  SCHEDULES",
+    W - side, footer + 43, 20, MUTED, 750, "right");
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG unavailable")), "image/png");

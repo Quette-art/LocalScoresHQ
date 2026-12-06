@@ -94,3 +94,12 @@ button.daily-share-trigger:focus-visible { outline: 2px solid #5ebeff; outline-o
 .daily-share-actions button { font-size: .9rem; min-height: 46px; }
 .daily-share-actions .daily-share-primary { background: #f5cf77; border-color: #ffda8c; color: #1d2430; }
 .daily-share-help { color: #afc0d5; font-size: .77rem; margin: 8px 0 0; text-align: center; }
+.daily-share-pages {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 0 18px 10px;
+}
+.daily-share-pages button { min-width: 44px; min-height: 44px; padding: 0; }
+.daily-share-pages span { color: #ffe1a4; font-size: .85rem; font-weight: 750; }
