@@ -111,6 +111,9 @@ export const teamMascots = {
   DuVal: "/mascots/missing-teams/duval-tigers-full.webp",
   "DuVal High School": "/mascots/missing-teams/duval-tigers-full.webp",
   "Eleanor Roosevelt": "/mascots/eleanor-roosevelt.svg",
+  // League and school-network marks, kept separate from other schools.
+  "Great Mills": "/mascots/school-marks/great-mills.png",
+  "The Academy of the Holy Cross": "/mascots/school-marks/academy-of-the-holy-cross.png",
   "Fairmont Heights": "/mascots/missing-teams/fairmont-heights-hornets-full.webp",
   "Fairmont Heights High School": "/mascots/missing-teams/fairmont-heights-hornets-full.webp",
   Flowers: "/mascots/missing-teams/ch-flowers-jaguars-full.webp",
@@ -318,6 +321,8 @@ export const teamMascots = {
 };
 
 const scoreMascots = {
+  "Great Mills": "/mascots/school-marks/great-mills-compact.svg",
+  "The Academy of the Holy Cross": "/mascots/school-marks/academy-of-the-holy-cross-compact.svg",
   Bladensburg: "/mascots/missing-teams/bladensburg-score-b.webp",
   "Bladensburg High School": "/mascots/missing-teams/bladensburg-score-b.webp",
   Suitland: "/mascots/missing-teams/suitland-score-su.webp",
