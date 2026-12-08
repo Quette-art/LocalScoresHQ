@@ -22,6 +22,48 @@ const pg = [
   "Northwestern", "Oxon Hill", "Parkdale", "Potomac", "Suitland", "Surrattsville", "Wise",
 ];
 
+// 2026–27 basketball groups; do not reuse football's Stars / Stripes.
+const dciaa = [
+  "Anacostia", "Ballou", "Banneker", "Bard", "Cardozo", "Columbia Heights Educational Campus",
+  "Coolidge", "Dunbar", "Eastern", "H.D. Woodson", "Jackson-Reed", "John R. Thompson Jr.",
+  "McKinley Tech", "Phelps", "School Without Walls", "Theodore Roosevelt",
+];
+const pcsaaA = [
+  "Capital City Public Charter School", "DC International", "Digital Pioneers Academy",
+  "E.L. Haynes", "Idea", "KIPP DC Legacy College Prep", "Richard Wright Public Charter School",
+  "SEED DC", "Sojourner Truth Montessori", "Washington Latin Public Charter School", "Washington Leadership",
+];
+const pcsaaAA = ["Friendship Collegiate Academy", "Friendship Tech Prep Academy", "KIPP College Prep", "Parkside", "Thurgood Marshall Academy"];
+const pg4A = ["Bladensburg", "Bowie", "DuVal", "Eleanor Roosevelt", "Flowers", "High Point",
+  "Laurel", "Northwestern", "Parkdale", "Suitland", "Wise"];
+const pgSmall = ["Central", "Chesapeake Math & IT Academy North", "Chesapeake Math & IT Academy South",
+  "College Park Academy", "Crossland", "Fairmont Heights", "Frederick Douglass", "Friendly", "Gwynn Park",
+  "International High School at Largo", "Largo", "Oxon Hill", "Potomac", "Surrattsville"];
+
+// Membership sources: DCIAA public basketball standings (both gender selections),
+// current PCSAA team and league pages, and the PGCPS basketball grouping in the
+// district athletics handbook / county basketball standings. Leave unknowns in All.
+const leagueMembers = {
+  dciaa: { "Boys Varsity": [...dciaa, "Ron Brown"], "Girls Varsity": dciaa },
+  "pcsaa-a": {
+    "Boys Varsity": [...pcsaaA, "BASIS", "Maya Angelou Public Charter"],
+    "Girls Varsity": [...pcsaaA, "Girls Global Academy"],
+  },
+  "pcsaa-aa": {
+    "Boys Varsity": [...pcsaaAA, "Paul Public Charter International"],
+    "Girls Varsity": pcsaaAA,
+  },
+  "pg-4a": { "Boys Varsity": pg4A, "Girls Varsity": pg4A },
+  "pg-3a-2a-1a": { "Boys Varsity": pgSmall, "Girls Varsity": pgSmall },
+};
+
+export const basketballLeagueOptions = {
+  DC: [{ id: "all", label: "All" }, { id: "dciaa", label: "DCIAA" },
+    { id: "pcsaa-a", label: "PCSAA A" }, { id: "pcsaa-aa", label: "PCSAA AA" }],
+  PG: [{ id: "all", label: "All" }, { id: "pg-4a", label: "4A" },
+    { id: "pg-3a-2a-1a", label: "3A / 2A / 1A" }],
+};
+
 const nameKey = (name) => String(name ?? "").toLowerCase()
   .replace(/&/g, " and ").replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -57,8 +99,10 @@ function result(game) {
 }
 
 // The table represents finals published on this site, not a full league ledger.
-export function getBasketballStandings(games, division, region) {
-  if (!basketballStandingsDivisions.includes(division)) return [];
+export function getBasketballStandings(games, division, region, league = "all") {
+  if (!basketballStandingsDivisions.includes(division) ||
+      !basketballLeagueOptions[region]?.some(option => option.id === league)) return [];
+  const members = league === "all" ? null : new Set(leagueMembers[league][division]);
   const records = new Map();
   const finals = new Map();
   for (const game of games) {
@@ -68,7 +112,7 @@ export function getBasketballStandings(games, division, region) {
     const names = [game.team1, game.team2];
     const teams = names.map(name => aliases.get(nameKey(name)) ?? name);
     teams.forEach((team, index) => {
-      if (regionBySchool.get(team) === region && !records.has(team)) {
+      if (regionBySchool.get(team) === region && (!members || members.has(team)) && !records.has(team)) {
         records.set(team, { team, routeName: names[index], wins: 0, losses: 0 });
       } else if (records.has(team) && names[index] === team) {
         records.get(team).routeName = team;

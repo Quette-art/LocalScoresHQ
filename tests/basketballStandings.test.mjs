@@ -61,3 +61,22 @@ test("published Cardozo–Phelps boys and girls finals both appear without mixin
   assert.deepEqual(record(girls, "Phelps"), [1, 0]);
   assert.deepEqual(record(girls, "Cardozo"), [0, 1]);
 });
+
+test("basketball group filters follow the school, while keeping its posted overall record", () => {
+  const games = [
+    game("2026-12-08", "Cardozo", "DCI", 72, 67),
+    game("2026-12-08", "Digital Pioneers Academy", "KIPP College Prep", 64, 53),
+    game("2026-12-08", "Wise", "Largo", 48, 53),
+    game("2026-12-08", "Phelps ACE", "SEED DC", 30, 40, { division: "Girls Varsity" }),
+    game("2026-12-08", "Parkside", "Phelps", 64, 52, { division: "Girls Varsity" }),
+  ];
+  const rows = (division, region, group) => getBasketballStandings(games, division, region, group);
+  assert.deepEqual(rows("Boys Varsity", "DC", "dciaa").map(({ team, wins }) => [team, wins]), [["Cardozo", 1]]);
+  assert.deepEqual(rows("Boys Varsity", "DC", "pcsaa-a").map(({ team }) => team), ["Digital Pioneers Academy", "DC International"]);
+  assert.deepEqual(rows("Boys Varsity", "DC", "pcsaa-aa").map(({ team }) => team), ["KIPP College Prep"]);
+  assert.deepEqual(rows("Boys Varsity", "PG", "pg-4a").map(({ team }) => team), ["Wise"]);
+  assert.deepEqual(rows("Boys Varsity", "PG", "pg-3a-2a-1a").map(({ team, wins }) => [team, wins]), [["Largo", 1]]);
+  assert.deepEqual(rows("Girls Varsity", "DC", "dciaa").map(({ team, losses }) => [team, losses]), [["Phelps", 2]]);
+  assert.deepEqual(rows("Girls Varsity", "DC", "pcsaa-aa").map(({ team }) => team), ["Parkside"]);
+  assert.deepEqual(rows("Boys Varsity", "PG", "pcsaa-a"), []);
+});

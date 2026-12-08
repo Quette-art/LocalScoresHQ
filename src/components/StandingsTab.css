@@ -88,7 +88,7 @@
   font-size: 13px;
   line-height: 1.45;
 }
-.basketballStandingsNote a { color: var(--accent); text-decoration: underline; }
+.basketballLeaguePicker { display: flex; flex-direction: column; gap: 5px; }
 .basketballStandingsTable { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .basketballStandingsTable tr { border-bottom: 1px solid var(--border); }
 .basketballStandingsTable tbody tr:last-child { border: 0; }

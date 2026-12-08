@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { basketballStandingsDivisions, getBasketballStandings } from "../basketballStandings.js";
+import { basketballLeagueOptions, basketballStandingsDivisions, getBasketballStandings } from "../basketballStandings.js";
 import TeamMascot from "./TeamMascot.jsx";
 
 const regions = [{ id: "DC", label: "D.C." }, { id: "PG", label: "Prince George’s County" }];
@@ -7,7 +7,12 @@ const regions = [{ id: "DC", label: "D.C." }, { id: "PG", label: "Prince George�
 export default function BasketballStandingsTab({ games, openTeamRoute }) {
   const [division, setDivision] = useState(basketballStandingsDivisions[0]);
   const [region, setRegion] = useState(regions[0]);
-  const rows = useMemo(() => getBasketballStandings(games, division, region.id), [games, division, region]);
+  const [league, setLeague] = useState("all");
+  const leagueOptions = basketballLeagueOptions[region.id];
+  const leagueLabel = leagueOptions.find(option => option.id === league)?.label;
+  const sectionTitle = [region.label, league === "all" ? null : leagueLabel, division].filter(Boolean).join(" · ");
+  const rows = useMemo(() => getBasketballStandings(games, division, region.id, league),
+    [games, division, region.id, league]);
 
   return (
     <div className="standingsPage basketballStandingsPage">
@@ -28,24 +33,33 @@ export default function BasketballStandingsTab({ games, openTeamRoute }) {
       <div className="standingsViewTabs basketballStandingsChoices" role="group" aria-label="Region">
         {regions.map(option => (
           <button key={option.id} type="button" aria-pressed={region.id === option.id}
-            className={region.id === option.id ? "active" : ""} onClick={() => setRegion(option)}>
+            className={region.id === option.id ? "active" : ""} onClick={() => { setRegion(option); setLeague("all"); }}>
             {option.label}
           </button>
         ))}
       </div>
+      <div className="basketballLeaguePicker">
+        <span className="standingsGroupType" id="basketball-league-label">League / Division</span>
+        <div className="standingsViewTabs basketballStandingsChoices" role="group" aria-labelledby="basketball-league-label">
+          {leagueOptions.map(option => (
+            <button key={option.id} type="button" aria-pressed={league === option.id}
+              className={league === option.id ? "active" : ""} onClick={() => setLeague(option.id)}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <section className="footballStandingsSection" aria-labelledby="basketball-standings-group">
         <div className="footballStandingsSectionTitle">
           <div>
-            <h3 id="basketball-standings-group">{region.label} · {division}</h3>
+            <h3 id="basketball-standings-group">{sectionTitle}</h3>
             <span className="standingsGroupType">Overall record</span>
           </div>
           <span>{rows.length} tracked teams</span>
         </div>
         <p className="basketballStandingsNote">
           Records use finals posted on LocalScoresHQ and update as scores are added.
-          Missing results aren’t counted. These aren’t official league standings.
-          {region.id === "DC" && <> <a href="https://octo.quickbase.com/db/bmkzp3u5e?a=dbpage&amp;pageID=16"
-            target="_blank" rel="noreferrer">Official DCIAA standings ↗</a></>}
+          Missing results aren’t counted.
         </p>
         {rows.length ? (
           <table className="basketballStandingsTable" aria-labelledby="basketball-standings-group">
