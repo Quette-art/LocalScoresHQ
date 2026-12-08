@@ -2,6 +2,7 @@ import { basketballSchedule2026 } from "./basketballSchedule2026.js";
 import { wiseBasketball2026 } from "./wiseBasketball2026.js";
 import { applyBasketballFinalsDec4to5, missingBasketballCardsDec4to5 } from "./basketballFinalsDec4to5.js";
 import { confirmedVarsityBasketball2026 } from "./confirmedVarsityBasketball2026.js";
+import { applyVerifiedBasketballFinal, verifiedBasketballFinalsExtraGames } from "./verifiedBasketballFinals.js";
 import { rooseveltBasketball } from "./rooseveltBasketball.js";
 import { playoffRoundTwo2026 } from "./playoffRoundTwo2026.js";
 import { footballGames } from "./footballGamesAug22.js";
@@ -171,9 +172,9 @@ const footballGamesWithOct9Finals = applyFootballResultsOct9Finals(
   )
 );
 
-export const games = [...footballGamesWithOct9Finals, ...playoffRoundTwo2026, ...rooseveltBasketball, ...basketballSchedule2026, ...wiseBasketball2026, ...confirmedVarsityBasketball2026, ...missingBasketballCardsDec4to5].map(
+export const games = [...footballGamesWithOct9Finals, ...playoffRoundTwo2026, ...rooseveltBasketball, ...basketballSchedule2026, ...wiseBasketball2026, ...confirmedVarsityBasketball2026, ...missingBasketballCardsDec4to5, ...verifiedBasketballFinalsExtraGames].map(
   canonicalizeTeamNames
-).map(applyBasketballFinalsDec4to5);
+).map(applyBasketballFinalsDec4to5).map(applyVerifiedBasketballFinal);
 
 export const upcomingGames = games;
 

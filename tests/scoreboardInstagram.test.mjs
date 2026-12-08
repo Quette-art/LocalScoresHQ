@@ -5,7 +5,7 @@ import { makeShareScoreboard, makeScoreboardSlides, openScoreboardPhotoShare } f
 import { createScoreboardJpeg } from "../src/scoreboardShareGraphic.js";
 
 test("weekend wraps turn into ordered slides without losing or repeating a game", () => {
-  for (const [date, count] of [["2026-12-04", 25], ["2026-12-05", 21]]) {
+  for (const [date, count] of [["2026-12-04", 25], ["2026-12-05", 22]]) {
     const board = makeShareScoreboard(games, date, { finalsOnly: true });
     const slides = makeScoreboardSlides(board);
     assert.equal(slides.length, 3);
