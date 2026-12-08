@@ -11,6 +11,7 @@ import {
   marylandOverallFootballSchools,
 } from "../data/footballCompetitionGroups";
 import TeamMascot from "./TeamMascot";
+import BasketballStandingsTab from "./BasketballStandingsTab.jsx";
 import "./ScoresTab.css";
 import "./StandingsTab.css";
 
@@ -148,6 +149,21 @@ export default function StandingsTab({
   selectedSport = "Football",
   openTeamRoute,
 }) {
+  if (selectedSport === "Basketball") {
+    return <BasketballStandingsTab games={games} openTeamRoute={openTeamRoute} />;
+  }
+  if (selectedSport !== "Football") {
+    return (
+      <div className="standingsPage">
+        <h2 className="standingsTitle">{selectedSport} Standings</h2>
+        <div className="standingsEmpty">Standings for this sport are coming soon.</div>
+      </div>
+    );
+  }
+  return <FootballStandingsTab games={games} openTeamRoute={openTeamRoute} />;
+}
+
+function FootballStandingsTab({ games, openTeamRoute }) {
   const [activeView, setActiveView] = useState("dc-overall");
 
   const activeConfig = VIEW_BY_ID.get(activeView) || VIEW_OPTIONS[0];
@@ -226,17 +242,6 @@ export default function StandingsTab({
       return teamA.team.localeCompare(teamB.team);
     });
   }, [activeConfig, games]);
-
-  if (selectedSport !== "Football") {
-    return (
-      <div className="standingsPage">
-        <h2 className="standingsTitle">{selectedSport} Standings</h2>
-        <div className="standingsEmpty">
-          Standings for this sport are coming soon.
-        </div>
-      </div>
-    );
-  }
 
   const openTeam = (team) => {
     openTeamRoute?.({

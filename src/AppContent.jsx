@@ -123,9 +123,8 @@ export default function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
   const [activeTab, setActiveTab] = useState(() => {
-    return new URLSearchParams(location.search).get("tab") === "favorites"
-      ? "favorites"
-      : sessionStorage.getItem("activeTab") || "home";
+    const tab = new URLSearchParams(location.search).get("tab");
+    return tab === "favorites" || tab === "standings" ? tab : sessionStorage.getItem("activeTab") || "home";
   });
   const [sportOverride, setSelectedSport] = useState(null);
   const [games, setGames] = useState(upcomingGames);
@@ -159,7 +158,8 @@ export default function AppContent() {
   }, []);
   const sports = useMemo(() => orderSports(games, scheduleClock), [games, scheduleClock]);
 
-  const selectedSport = sportOverride ?? (activeTab === "scores" ? sports[0].name : "Football");
+  const selectedSport = sportOverride ?? (activeTab === "scores" ? sports[0].name :
+    activeTab === "standings" ? "Basketball" : "Football");
 
   const sportIcons = {
     Baseball: "\u26BE",
@@ -357,22 +357,24 @@ export default function AppContent() {
       setScheduleClock(Date.now());
       setSelectedSport(null);
     }
+    if (tab === "standings" && activeTab !== "standings") setSelectedSport(null);
     setActiveTab(tab);
     sessionStorage.setItem("activeTab", tab);
     setSelectedGame(null);
     sessionStorage.removeItem("selectedGame");
     const destination = tab === "admin" ? "/admin/scores" : "/";
-    const search = tab === "favorites" ? "?tab=favorites" : "";
+    const search = tab === "favorites" || tab === "standings" ? `?tab=${tab}` : "";
     if (location.pathname !== destination || location.search !== search) {
       navigate({ pathname: destination, search });
     }
   };
 
-  // Shareable Favorites links take precedence over a previously remembered tab.
+  // Shareable tab links take precedence over a previously remembered tab.
   useEffect(() => {
-    if (location.pathname === "/" && new URLSearchParams(location.search).get("tab") === "favorites") {
-      setActiveTab("favorites");
-      sessionStorage.setItem("activeTab", "favorites");
+    const tab = new URLSearchParams(location.search).get("tab");
+    if (location.pathname === "/" && (tab === "favorites" || tab === "standings")) {
+      setActiveTab(tab);
+      sessionStorage.setItem("activeTab", tab);
       setSelectedGame(null);
       sessionStorage.removeItem("selectedGame");
     }
