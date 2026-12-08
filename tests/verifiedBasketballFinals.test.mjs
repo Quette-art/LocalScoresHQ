@@ -5,6 +5,7 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-d2751546-51a3-47d2-9927-81957c2d367f", 77, 34],
   ["bb-confirmed-g-2026-12-07-phelps-at-cardozo", 40, 21],
   ["bb-16ced326-85f9-4f30-b79a-2f04583093b3", 48, 65],
   ["bb-final-b-2026-12-07-chec-at-ron-brown", 36, 60],

@@ -3,6 +3,8 @@
 //  optional metadata for games missing from the schedule]
 const league = "https://octo.quickbase.com/db/bmkzp3u5e?a=dbpage&pageID=13";
 const rows = [
+  ["bb-d2751546-51a3-47d2-9927-81957c2d367f", "2026-12-07", "Boys Varsity",
+    "Cardozo", "Phelps", 77, 34, league, "Official DCIAA results"],
   ["bb-confirmed-g-2026-12-07-phelps-at-cardozo", "2026-12-07", "Girls Varsity",
     "Phelps", "Cardozo", 40, 21, league, "Official DCIAA results"],
   ["bb-16ced326-85f9-4f30-b79a-2f04583093b3", "2026-12-07", "Girls Varsity",
