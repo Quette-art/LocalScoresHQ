@@ -5,6 +5,20 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-2a14ab71-738a-4444-8958-04fee7551b0f", 33, 75],
+  ["bb-a58b439b-e847-484f-b931-20efe3162029", 54, 84],
+  ["bb-67e76675-53a9-4617-9352-53ed9e4aa7d2", 61, 72],
+  ["bb-3f179913-3500-441b-b61e-65b13090fc20", 6, 68],
+  ["bb-d540f53e-9989-490c-81b3-896175fca5d7", 55, 54],
+  ["bb-9762d91a-873e-4784-ac67-bcfbe7f3065e", 59, 90],
+  ["bb-confirmed-b-2026-12-08-bowie-at-fairmont-heights", 57, 54],
+  ["bb-confirmed-b-2026-12-08-parkdale-at-southern", 41, 85],
+  ["bb-confirmed-g-2026-12-08-duval-at-bowie", 38, 81],
+  ["bb-final-b-2026-12-08-northwestern-at-chesapeake-science-point", 66, 41],
+  ["bb-final-b-2026-12-08-frederick-douglass-suitland", 78, 34],
+  ["bb-final-b-2026-12-08-lackey-at-oxon-hill", 64, 57],
+  ["bb-final-b-2026-12-07-mcdonough-at-friendly", 98, 59],
+  ["bb-confirmed-g-2026-12-07-international-high-school-at-largo-at-northwestern", 8, 70],
   ["bb-2e7171bb-d3d9-4321-9c7d-a5c972418ec3", 79, 39],
   ["bb-16cd3010-7e05-4bb7-b3bd-1a501c5d7dae", 76, 62],
   ["bb-b6d6d35c-d5b1-4a46-bfe8-4936cfd1af8c", 76, 87],
@@ -45,7 +59,7 @@ test("new and backfilled finals match the narrow website-only push exemption", (
     const correction = { ...snapshotGame, score1: snapshotGame.score1 + 1 };
     assert.equal(classifyGameNotification(snapshotGame, correction), "score");
     for (const changed of [correction, { ...snapshotGame, id: "other-game" },
-      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-09" },
+      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-10" },
       { ...snapshotGame, division: "Girls JV" }, { ...snapshotGame, forfeit: true }]) assert.ok(!matchesSilentVerifiedBasketballFinal(changed));
   }
 });
@@ -65,5 +79,25 @@ test("official forfeit uses the existing W/L display and suppresses only its exa
   for (const changed of [{ ...final, forfeit: false }, { ...final, score1: "L", score2: "W" },
     { ...final, score1: 2, score2: 0, forfeit: false }]) {
     assert.ok(!matchesSilentVerifiedBasketballFinal(changed));
+  }
+});
+
+test("Dec. 9 official forfeits preserve both team orders and remain exact website-only updates", () => {
+  const expected = [
+    ["gbb-roosevelt-2026-12-09", "Eastern", "Theodore Roosevelt", "L", "W"],
+    ["bb-f21a5a80-6654-4f98-a4f1-e7908f7e3aa0", "John R. Thompson Jr.", "H.D. Woodson", "W", "L"],
+    ["bb-confirmed-g-2026-12-09-bard-at-anacostia", "Bard", "Anacostia", "W", "L"],
+  ];
+  for (const [id, team1, team2, score1, score2] of expected) {
+    const matches = games.filter(game => game.date === "2026-12-09" && game.division === "Girls Varsity" &&
+      [game.team1,game.team2].sort().join("|") === [team1,team2].sort().join("|"));
+    assert.equal(matches.length, 1, id);
+    const [game] = matches;
+    assert.deepEqual([game.id,game.team1,game.team2,game.score1,game.score2,game.forfeit],
+      [id,team1,team2,score1,score2,true]);
+    assert.equal(classifyGameNotification({ ...game, score1: null, score2: null, forfeit: false }, game), "score");
+    assert.ok(matchesSilentVerifiedBasketballFinal(game));
+    assert.ok(!matchesSilentVerifiedBasketballFinal({ ...game, score1: score2, score2: score1 }));
+    assert.ok(!matchesSilentVerifiedBasketballFinal({ ...game, forfeit: false }));
   }
 });

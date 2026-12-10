@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { missingBasketballCardsDec4to5 } from "../src/data/basketballFinalsDec4to5.js";
 import { games } from "../src/data/games.js";
+import { verifiedBasketballFinalsExtraGames } from "../src/data/verifiedBasketballFinals.js";
 import { getScoreMascot, getTeamMascot } from "../src/data/teamMascots.js";
 
 test("every named varsity and JV basketball opponent has a crest and a distinct score mark", () => {
@@ -12,10 +13,10 @@ test("every named varsity and JV basketball opponent has a crest and a distinct 
   // A few newly reported crossover opponents use the existing initials fallback
   // until their marks are sourced. This does not exempt any other scheduled game.
   const scoreOnlyTeams = new Set([
-    "Clinton Grace Christian", "Herndon", "Potomac Senior", "St. Charles", "Taylor Allderdice",
+    "Chesapeake Science Point", "Clinton Grace Christian", "Herndon", "Potomac Senior", "St. Charles", "Taylor Allderdice",
     "The Lab School of Washington", "University Prep (Detroit)", "Voyageur Academy", "West Allegheny",
   ]);
-  const newIds = new Set(missingBasketballCardsDec4to5.map(g => g.id));
+  const newIds = new Set([...missingBasketballCardsDec4to5, ...verifiedBasketballFinalsExtraGames].map(g => g.id));
   for (const team of scheduledTeams) {
     const teamMark = getTeamMascot(team);
     const scoreMark = getScoreMascot(team, "Basketball");
