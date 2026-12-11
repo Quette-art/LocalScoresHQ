@@ -5,6 +5,25 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-confirmed-b-2026-12-10-eleanor-roosevelt-at-bowie", 48, 68],
+  ["bb-final-b-2026-12-10-flowers-suitland", 84, 43],
+  ["bb-confirmed-g-2026-12-10-bowie-at-eleanor-roosevelt", 45, 48],
+  ["bb-confirmed-g-2026-12-10-flowers-at-suitland", 61, 31],
+  ["bb-confirmed-g-2026-12-10-high-point-at-northwestern", 30, 61],
+  ["bb-wise-girls-2026-12-10", 17, 56],
+  ["bb-final-b-2026-12-10-friendly-oxon-hill", 55, 64],
+  ["bb-final-g-2026-12-10-friendly-oxon-hill", 30, 56],
+  ["bb-final-g-2026-12-10-college-park-academy-surrattsville", 25, 4],
+  ["bb-a1eaed63-d71e-4ca5-bb73-52c5cc35ee12", 22, 63],
+  ["bb-final-g-2026-12-09-chec-at-mckinley-tech", 3, 71],
+  ["bb-final-g-2026-12-08-chec-at-el-haynes", 9, 26],
+  ["bb-6b83729d-5dda-4490-a397-da91194b05ce", 23, 32],
+  ["bb-confirmed-b-2026-12-08-international-high-school-at-largo-at-high-point", 21, 68],
+  ["bb-confirmed-g-2026-12-08-international-high-school-at-largo-at-high-point", 5, 55],
+  ["bb-confirmed-b-2026-12-08-potomac-at-duval", 47, 74],
+  ["bb-final-b-2026-12-08-college-park-academy-bladensburg", 21, 92],
+  ["bb-final-g-2026-12-08-college-park-academy-bladensburg", 28, 5],
+  ["bb-final-b-2026-12-08-largo-north-point", 64, 59],
   ["bb-2a14ab71-738a-4444-8958-04fee7551b0f", 33, 75],
   ["bb-a58b439b-e847-484f-b931-20efe3162029", 54, 84],
   ["bb-67e76675-53a9-4617-9352-53ed9e4aa7d2", 61, 72],
@@ -59,7 +78,7 @@ test("new and backfilled finals match the narrow website-only push exemption", (
     const correction = { ...snapshotGame, score1: snapshotGame.score1 + 1 };
     assert.equal(classifyGameNotification(snapshotGame, correction), "score");
     for (const changed of [correction, { ...snapshotGame, id: "other-game" },
-      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-10" },
+      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-11" },
       { ...snapshotGame, division: "Girls JV" }, { ...snapshotGame, forfeit: true }]) assert.ok(!matchesSilentVerifiedBasketballFinal(changed));
   }
 });
