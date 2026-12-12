@@ -5,6 +5,24 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-g-2026-12-11-cardozo-bard", 36, 19],
+  ["bb-d8b814bb-b8d4-4555-8288-ecfb7c8dbe65", 38, 60],
+  ["bb-confirmed-b-2026-12-11-chesapeake-math-it-academy-south-at-duval", 55, 60],
+  ["bb-confirmed-b-2026-12-11-eleanor-roosevelt-at-lackey", 45, 53],
+  ["bb-final-b-2026-12-11-gwynn-park-potomac", 63, 25],
+  ["bb-final-b-2026-12-11-central-chesapeake-science-point", 58, 57],
+  ["bb-final-g-2026-12-11-duval-st-charles", 16, 60],
+  ["bb-final-g-2026-12-11-kecoughtan-oxon-hill", 57, 51],
+  ["bb-confirmed-b-2026-12-10-northwestern-at-high-point", 70, 63],
+  ["bb-wise-boys-2026-12-10", 65, 38],
+  ["bb-df3290c1-4b9c-4f19-b32a-fd7775dc9d90", 68, 63],
+  ["bb-final-b-2026-12-10-largo-frederick-douglass", 70, 62],
+  ["bb-final-b-2026-12-10-college-park-academy-surrattsville", 24, 71],
+  ["bb-4c929182-f22a-4d58-81fe-125ced4b67d3", 51, 37],
+  ["bb-final-g-2026-12-10-frederick-douglass-largo", 31, 42],
+  ["bb-final-g-2026-12-10-potomac-gwynn-park", 18, 58],
+  ["bb-f81c883c-2fe6-4131-bca5-f04d9dc22890", 6, 64],
+  ["bb-confirmed-b-2026-12-09-banneker-at-ballou", 53, 64],
   ["bb-confirmed-b-2026-12-10-eleanor-roosevelt-at-bowie", 48, 68],
   ["bb-final-b-2026-12-10-flowers-suitland", 84, 43],
   ["bb-confirmed-g-2026-12-10-bowie-at-eleanor-roosevelt", 45, 48],
@@ -78,7 +96,7 @@ test("new and backfilled finals match the narrow website-only push exemption", (
     const correction = { ...snapshotGame, score1: snapshotGame.score1 + 1 };
     assert.equal(classifyGameNotification(snapshotGame, correction), "score");
     for (const changed of [correction, { ...snapshotGame, id: "other-game" },
-      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-11" },
+      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-12" },
       { ...snapshotGame, division: "Girls JV" }, { ...snapshotGame, forfeit: true }]) assert.ok(!matchesSilentVerifiedBasketballFinal(changed));
   }
 });
