@@ -15,6 +15,22 @@ const strive = "https://tsjsggc.leagueapps.com/tournaments/5190681/schedule";
 const ap10 = "https://www.thehour.com/sports/article/thursday-s-scores-22575569.php";
 const csz = "https://csz.network/scores/benjamin-banneker-academic-high-school-vs-frank-w-ballou-high-school-2026-12-09-2";
 const rows = [
+  ["bb-34e01256-2496-4d6d-b947-e82d2ff898bf", "2026-12-12", "Boys Varsity",
+    "Crossland", "Suitland", 52, 48, mdB2, "MPSSAA school-reported results"],
+  ["bb-21a7af00-035e-4dba-bd8a-f8c4e7eb67c4", "2026-12-12", "Girls Varsity",
+    "Suitland", "Crossland", 54, 36, mdG2, "MPSSAA school-reported results"],
+  ["bb-df256f31-ddeb-401a-b6c1-fa86c154caf8", "2026-12-11", "Boys Varsity",
+    "McKinley Tech", "Dunbar", 73, 47, league, "Official DCIAA results"],
+  ["bb-ee4f1a70-b7ed-404e-9d27-9bba6c843427", "2026-12-11", "Boys Varsity",
+    "Phelps", "Eastern", 33, 76, league, "Official DCIAA results"],
+  ["bb-eef742e3-43f6-464d-8224-cf651fb681d1", "2026-12-11", "Girls Varsity",
+    "Phelps", "Eastern", 34, 40, league, "Official DCIAA results"],
+  ["bb-final-g-2026-12-11-orlando-christian-prep-largo", "2026-12-11", "Girls Varsity",
+    "Orlando Christian Prep", "Largo", 68, 39, strive, "Official StriveHER tournament result",
+    { time: "5:40 PM", location: "Bethel Academy", neutral: true, scheduleSourceUrl: strive }],
+  ["bb-final-g-2026-12-11-independence-digital-pioneers", "2026-12-11", "Girls Varsity",
+    "Independence (Ashburn, VA)", "Digital Pioneers Academy", 35, 37, strive, "Official StriveHER tournament result",
+    { time: "6:00 PM", location: "Friendship Southeast", neutral: true, scheduleSourceUrl: strive }],
   ["bb-final-g-2026-12-11-cardozo-bard", "2026-12-11", "Girls Varsity",
     "Cardozo", "Bard", 36, 19, league, "Official DCIAA results",
     { time: "5:30 PM", location: "Ballou High School", scheduleSourceUrl: league }],

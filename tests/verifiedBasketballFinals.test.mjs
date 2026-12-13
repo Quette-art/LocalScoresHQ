@@ -5,6 +5,13 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-34e01256-2496-4d6d-b947-e82d2ff898bf", 52, 48],
+  ["bb-21a7af00-035e-4dba-bd8a-f8c4e7eb67c4", 54, 36],
+  ["bb-df256f31-ddeb-401a-b6c1-fa86c154caf8", 73, 47],
+  ["bb-ee4f1a70-b7ed-404e-9d27-9bba6c843427", 33, 76],
+  ["bb-eef742e3-43f6-464d-8224-cf651fb681d1", 34, 40],
+  ["bb-final-g-2026-12-11-orlando-christian-prep-largo", 68, 39],
+  ["bb-final-g-2026-12-11-independence-digital-pioneers", 35, 37],
   ["bb-final-g-2026-12-11-cardozo-bard", 36, 19],
   ["bb-d8b814bb-b8d4-4555-8288-ecfb7c8dbe65", 38, 60],
   ["bb-confirmed-b-2026-12-11-chesapeake-math-it-academy-south-at-duval", 55, 60],
@@ -96,7 +103,7 @@ test("new and backfilled finals match the narrow website-only push exemption", (
     const correction = { ...snapshotGame, score1: snapshotGame.score1 + 1 };
     assert.equal(classifyGameNotification(snapshotGame, correction), "score");
     for (const changed of [correction, { ...snapshotGame, id: "other-game" },
-      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-12" },
+      { ...snapshotGame, team2: "Wrong school" }, { ...snapshotGame, date: "2026-12-13" },
       { ...snapshotGame, division: "Girls JV" }, { ...snapshotGame, forfeit: true }]) assert.ok(!matchesSilentVerifiedBasketballFinal(changed));
   }
 });
