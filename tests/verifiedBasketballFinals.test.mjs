@@ -5,6 +5,17 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-14-banneker-at-chec", 78, 47],
+  ["bb-confirmed-g-2026-12-14-ballou-at-dunbar", 9, 53],
+  ["bb-final-b-2026-12-14-ron-brown-at-hd-woodson", 66, 24],
+  ["bb-final-b-2026-12-13-thompson-caravel-academy", 40, 76],
+  ["bb-final-b-2026-12-12-ron-brown-at-springdale-prep-regional", 54, 63],
+  ["bb-final-b-2026-12-12-coolidge-at-st-albans", 86, 72],
+  ["bb-755a5efd-e31c-4d86-9893-719dec8091da", 57, 75],
+  ["bb-final-b-2026-12-14-parkdale-towson", 41, 65],
+  ["bb-final-b-2026-12-14-crossland-at-international-high-school-at-largo", 83, 14],
+  ["bb-final-b-2026-12-14-washington-leadership-at-coppin-academy", 78, 39],
+  ["bb-final-g-2026-12-14-duval-annapolis", 31, 67],
   ["bb-8d2765dd-af85-4bce-b709-13068de2a3d7", 44, 66],
   ["bb-final-g-2026-12-13-dunbar-high-school-for-construction", 45, 29],
   ["bb-final-g-2026-12-13-digital-pioneers-west-catholic", 54, 38],
