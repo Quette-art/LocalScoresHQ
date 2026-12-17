@@ -5,6 +5,19 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-f02ffb31-23a8-40da-b432-828ec9109d11", 66, 88],
+  ["bb-d6366957-750e-4a0c-bd81-ba8cad1de27d", 11, 58],
+  ["bb-3014f34d-94c3-4dbb-8b85-9c8fcb1ecb48", 7, 57],
+  ["bb-35f31bc9-faf0-47fb-8642-0f1ff5fad96b", 63, 85],
+  ["bb-confirmed-b-2026-12-15-bowie-at-bladensburg", 70, 66],
+  ["bb-confirmed-b-2026-12-15-suitland-at-parkdale", 38, 59],
+  ["bb-wise-boys-2026-12-15", 73, 82],
+  ["bb-confirmed-g-2026-12-15-bladensburg-at-bowie", 11, 71],
+  ["bb-final-b-2026-12-15-cmit-north-at-largo", 17, 72],
+  ["bb-final-b-2026-12-15-central-at-gwynn-park", 48, 73],
+  ["bb-final-b-2026-12-15-college-park-academy-at-oxon-hill", 27, 83],
+  ["bb-confirmed-b-2026-12-14-phelps-at-john-r-thompson-jr", 72, 83],
+  ["bb-6ef22ecb-5455-4a17-b92f-a7eb7fc43b08", 35, 38],
   ["gbb-roosevelt-2026-12-14", 20, 53],
   ["bb-5a5480af-1a2b-463d-8a03-b7e2db03ac92", 40, 89],
   ["bb-ba27b6f3-daa0-48eb-b7c5-1f6022a8e022", 64, 65],

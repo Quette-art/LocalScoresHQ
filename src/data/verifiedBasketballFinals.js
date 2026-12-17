@@ -15,6 +15,19 @@ const strive = "https://tsjsggc.leagueapps.com/tournaments/5190681/schedule";
 const ap10 = "https://www.thehour.com/sports/article/thursday-s-scores-22575569.php";
 const csz = "https://csz.network/scores/benjamin-banneker-academic-high-school-vs-frank-w-ballou-high-school-2026-12-09-2";
 const rows = [
+  ["bb-f02ffb31-23a8-40da-b432-828ec9109d11", "2026-12-16", "Boys Varsity", "Cardozo", "Coolidge", 66, 88, league, "Official DCIAA results"],
+  ["bb-d6366957-750e-4a0c-bd81-ba8cad1de27d", "2026-12-16", "Girls Varsity", "Cardozo", "Coolidge", 11, 58, league, "Official DCIAA results"],
+  ["bb-3014f34d-94c3-4dbb-8b85-9c8fcb1ecb48", "2026-12-16", "Girls Varsity", "Banneker", "Dunbar", 7, 57, league, "Official DCIAA results"],
+  ["bb-35f31bc9-faf0-47fb-8642-0f1ff5fad96b", "2026-12-16", "Boys Varsity", "Ron Brown", "Theodore Roosevelt", 63, 85, league, "Official DCIAA results"],
+  ["bb-confirmed-b-2026-12-15-bowie-at-bladensburg", "2026-12-15", "Boys Varsity", "Bowie", "Bladensburg", 70, 66, mdB4, "Official MPSSAA school submission"],
+  ["bb-confirmed-b-2026-12-15-suitland-at-parkdale", "2026-12-15", "Boys Varsity", "Suitland", "Parkdale", 38, 59, mdB4, "Official MPSSAA school submission"],
+  ["bb-wise-boys-2026-12-15", "2026-12-15", "Boys Varsity", "Wise", "DuVal", 73, 82, mdB4, "Official MPSSAA school submission"],
+  ["bb-confirmed-g-2026-12-15-bladensburg-at-bowie", "2026-12-15", "Girls Varsity", "Bladensburg", "Bowie", 11, 71, mdG4, "Official MPSSAA school submission"],
+  ["bb-final-b-2026-12-15-cmit-north-at-largo", "2026-12-15", "Boys Varsity", "Chesapeake Math & IT Academy North", "Largo", 17, 72, mdB1, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-final-b-2026-12-15-central-at-gwynn-park", "2026-12-15", "Boys Varsity", "Central", "Gwynn Park", 48, 73, mdB1, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-final-b-2026-12-15-college-park-academy-at-oxon-hill", "2026-12-15", "Boys Varsity", "College Park Academy", "Oxon Hill", 27, 83, mdB3, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-confirmed-b-2026-12-14-phelps-at-john-r-thompson-jr", "2026-12-14", "Boys Varsity", "Phelps", "John R. Thompson Jr.", 72, 83, league, "Official DCIAA results"],
+  ["bb-6ef22ecb-5455-4a17-b92f-a7eb7fc43b08", "2026-12-14", "Girls Varsity", "Phelps", "John R. Thompson Jr.", 35, 38, league, "Official DCIAA results"],
   ["gbb-roosevelt-2026-12-14", "2026-12-14", "Girls Varsity",
     "Theodore Roosevelt", "School Without Walls", 20, 53, league, "Official DCIAA results"],
   ["bb-5a5480af-1a2b-463d-8a03-b7e2db03ac92", "2026-12-14", "Boys Varsity",
