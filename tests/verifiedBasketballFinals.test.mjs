@@ -5,6 +5,21 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-f6c29e21-535a-4ee7-84c5-1cc8a9d4425a", 47, 54],
+  ["bb-final-b-2026-12-18-phelps-at-ron-brown", 30, 65],
+  ["bb-a0ad783b-7177-4731-9d05-25b3a9ca0e48", 36, 27],
+  ["bb-final-g-2026-12-18-bowie-oakland-mills", 75, 44],
+  ["bb-final-g-2026-12-18-frederick-douglass-great-mills", 40, 37],
+  ["bb-confirmed-b-2026-12-17-flowers-at-duval", 90, 56],
+  ["bb-confirmed-b-2026-12-17-parkdale-at-high-point", 69, 43],
+  ["bb-final-b-2026-12-17-cmit-south-potomac", 51, 50],
+  ["bb-confirmed-g-2026-12-17-duval-at-flowers", 21, 61],
+  ["bb-confirmed-g-2026-12-17-high-point-at-parkdale", 21, 54],
+  ["bb-confirmed-g-2026-12-17-suitland-at-bladensburg", 52, 7],
+  ["bb-final-g-2026-12-17-fairmont-heights-international-largo", 70, 0],
+  ["bb-confirmed-g-2026-12-16-columbia-heights-educational-campus-at-anacostia", 8, 40],
+  ["bb-6b3c9247-a0ce-4cfe-9f59-e03dbca65887", 33, 72],
+  ["bb-4f4e1f6d-e4b5-469a-8bfc-028516e0678a", 8, 60],
   ["bb-04d4c58b-7c70-426d-af37-c455c2e43b3c", 62, 71],
   ["bb-final-b-2026-12-17-largo-oxon-hill", 82, 43],
   ["bb-final-b-2026-12-17-cmit-north-frederick-douglass", 40, 61],

@@ -15,6 +15,21 @@ const strive = "https://tsjsggc.leagueapps.com/tournaments/5190681/schedule";
 const ap10 = "https://www.thehour.com/sports/article/thursday-s-scores-22575569.php";
 const csz = "https://csz.network/scores/benjamin-banneker-academic-high-school-vs-frank-w-ballou-high-school-2026-12-09-2";
 const rows = [
+  ["bb-f6c29e21-535a-4ee7-84c5-1cc8a9d4425a", "2026-12-18", "Boys Varsity", "McKinley Tech", "Theodore Roosevelt", 47, 54, league, "Official DCIAA results"],
+  ["bb-final-b-2026-12-18-phelps-at-ron-brown", "2026-12-18", "Boys Varsity", "Phelps", "Ron Brown", 30, 65, league, "Official DCIAA results", {"time": "6:00 PM", "location": "Ron Brown High School"}],
+  ["bb-a0ad783b-7177-4731-9d05-25b3a9ca0e48", "2026-12-18", "Girls Varsity", "Crossland", "Bladensburg", 36, 27, mdG2, "Official MPSSAA school submission"],
+  ["bb-final-g-2026-12-18-bowie-oakland-mills", "2026-12-18", "Girls Varsity", "Bowie", "Oakland Mills", 75, 44, mdG4, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-final-g-2026-12-18-frederick-douglass-great-mills", "2026-12-18", "Girls Varsity", "Frederick Douglass", "Great Mills", 40, 37, mdG3, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-confirmed-b-2026-12-17-flowers-at-duval", "2026-12-17", "Boys Varsity", "Flowers", "DuVal", 90, 56, mdB4, "Official MPSSAA school submission"],
+  ["bb-confirmed-b-2026-12-17-parkdale-at-high-point", "2026-12-17", "Boys Varsity", "Parkdale", "High Point", 69, 43, mdB4, "Official MPSSAA school submission"],
+  ["bb-final-b-2026-12-17-cmit-south-potomac", "2026-12-17", "Boys Varsity", "Chesapeake Math & IT Academy South", "Potomac", 51, 50, mdB3, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-confirmed-g-2026-12-17-duval-at-flowers", "2026-12-17", "Girls Varsity", "DuVal", "Flowers", 21, 61, mdG4, "Official MPSSAA school submission"],
+  ["bb-confirmed-g-2026-12-17-high-point-at-parkdale", "2026-12-17", "Girls Varsity", "High Point", "Parkdale", 21, 54, mdG4, "Official MPSSAA school submission"],
+  ["bb-confirmed-g-2026-12-17-suitland-at-bladensburg", "2026-12-17", "Girls Varsity", "Suitland", "Bladensburg", 52, 7, mdG4, "Official MPSSAA school submission"],
+  ["bb-final-g-2026-12-17-fairmont-heights-international-largo", "2026-12-17", "Girls Varsity", "Fairmont Heights", "International High School at Largo", 70, 0, mdG1, "Official MPSSAA school submission", {"time": "TBD"}],
+  ["bb-confirmed-g-2026-12-16-columbia-heights-educational-campus-at-anacostia", "2026-12-16", "Girls Varsity", "Columbia Heights Educational Campus", "Anacostia", 8, 40, league, "Official DCIAA results"],
+  ["bb-6b3c9247-a0ce-4cfe-9f59-e03dbca65887", "2026-12-16", "Boys Varsity", "John R. Thompson Jr.", "Jackson-Reed", 33, 72, league, "Official DCIAA results"],
+  ["bb-4f4e1f6d-e4b5-469a-8bfc-028516e0678a", "2026-12-16", "Girls Varsity", "John R. Thompson Jr.", "Jackson-Reed", 8, 60, league, "Official DCIAA results"],
   ["bb-04d4c58b-7c70-426d-af37-c455c2e43b3c", "2026-12-17", "Boys Varsity", "Wise", "Laurel", 62, 71, mdB4, "Official MPSSAA school submission"],
   ["bb-final-b-2026-12-17-largo-oxon-hill", "2026-12-17", "Boys Varsity", "Largo", "Oxon Hill", 82, 43, mdB3, "Official MPSSAA school submission", {"time": "TBD"}],
   ["bb-final-b-2026-12-17-cmit-north-frederick-douglass", "2026-12-17", "Boys Varsity", "Chesapeake Math & IT Academy North", "Frederick Douglass", 40, 61, mdB2, "Official MPSSAA school submission", {"time": "TBD"}],
