@@ -5,6 +5,12 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-confirmed-b-2026-12-19-meade-at-flowers", 59, 76],
+  ["bb-final-b-2026-12-19-mckinley-tech-huntingtown", 51, 12],
+  ["bb-1a412d32-6bf5-4463-ac38-bde3059070e0", 91, 99],
+  ["bb-9e6a196a-d62e-4a0a-b4e3-0e17dc44c93b", 41, 17],
+  ["bb-final-b-2026-12-18-surrattsville-at-calvert", 65, 61],
+  ["bb-confirmed-b-2026-12-17-bladensburg-at-suitland", 100, 46],
   ["bb-f6c29e21-535a-4ee7-84c5-1cc8a9d4425a", 47, 54],
   ["bb-final-b-2026-12-18-phelps-at-ron-brown", 30, 65],
   ["bb-a0ad783b-7177-4731-9d05-25b3a9ca0e48", 36, 27],

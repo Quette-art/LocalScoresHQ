@@ -15,6 +15,12 @@ const strive = "https://tsjsggc.leagueapps.com/tournaments/5190681/schedule";
 const ap10 = "https://www.thehour.com/sports/article/thursday-s-scores-22575569.php";
 const csz = "https://csz.network/scores/benjamin-banneker-academic-high-school-vs-frank-w-ballou-high-school-2026-12-09-2";
 const rows = [
+  ["bb-confirmed-b-2026-12-19-meade-at-flowers", "2026-12-19", "Boys Varsity", "Meade", "Flowers", 59, 76, mdB4, "Official MPSSAA school submission"],
+  ["bb-final-b-2026-12-19-mckinley-tech-huntingtown", "2026-12-19", "Boys Varsity", "McKinley Tech", "Huntingtown", 51, 12, mdB2, "Official MPSSAA school submission", {"time": "10:00 AM", "location": "North Point High School", "neutralSite": true, "scheduleSourceUrl": "https://octo.quickbase.com/db/bmkzp3u5e?a=dbpage&pageID=13"}],
+  ["bb-1a412d32-6bf5-4463-ac38-bde3059070e0", "2026-12-18", "Boys Varsity", "Eastern", "Cardozo", 91, 99, league, "Official DCIAA results"],
+  ["bb-9e6a196a-d62e-4a0a-b4e3-0e17dc44c93b", "2026-12-18", "Girls Varsity", "Eastern", "Cardozo", 41, 17, league, "Official DCIAA results"],
+  ["bb-final-b-2026-12-18-surrattsville-at-calvert", "2026-12-18", "Boys Varsity", "Surrattsville", "Calvert", 65, 61, mdB2, "Official MPSSAA school submission", {"time": "6:30 PM", "location": "Calvert High School", "scheduleSourceUrl": "https://www.nfhsnetwork.com/events/calvert-high-school-prince-frederick-md/gam63b9a4ee64"}],
+  ["bb-confirmed-b-2026-12-17-bladensburg-at-suitland", "2026-12-17", "Boys Varsity", "Bladensburg", "Suitland", 100, 46, mdB4, "Official MPSSAA school submission"],
   ["bb-f6c29e21-535a-4ee7-84c5-1cc8a9d4425a", "2026-12-18", "Boys Varsity", "McKinley Tech", "Theodore Roosevelt", 47, 54, league, "Official DCIAA results"],
   ["bb-final-b-2026-12-18-phelps-at-ron-brown", "2026-12-18", "Boys Varsity", "Phelps", "Ron Brown", 30, 65, league, "Official DCIAA results", {"time": "6:00 PM", "location": "Ron Brown High School"}],
   ["bb-a0ad783b-7177-4731-9d05-25b3a9ca0e48", "2026-12-18", "Girls Varsity", "Crossland", "Bladensburg", 36, 27, mdG2, "Official MPSSAA school submission"],
