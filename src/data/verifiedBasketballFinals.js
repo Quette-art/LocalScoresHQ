@@ -15,6 +15,13 @@ const strive = "https://tsjsggc.leagueapps.com/tournaments/5190681/schedule";
 const ap10 = "https://www.thehour.com/sports/article/thursday-s-scores-22575569.php";
 const csz = "https://csz.network/scores/benjamin-banneker-academic-high-school-vs-frank-w-ballou-high-school-2026-12-09-2";
 const rows = [
+  ["bb-18752a84-a3b2-4cc7-ac4c-553cf208adaf", "2026-12-19", "Boys Varsity", "Dunbar", "Bowie", 64, 47, league, "Official DCIAA results"],
+  ["bb-confirmed-b-2026-12-19-john-r-thompson-jr-at-suitland", "2026-12-19", "Boys Varsity", "John R. Thompson Jr.", "Suitland", 49, 57, league, "Official DCIAA results"],
+  ["bb-d3fb71d2-430c-471a-9cc5-0a83c95933d7", "2026-12-19", "Boys Varsity", "Theodore Roosevelt", "Westlake", 73, 61, mdB2, "Official MPSSAA school submission"],
+  ["bb-ad27a7a9-2c0a-40c8-9003-7577c78b91f2", "2026-12-18", "Boys Varsity", "Dunbar", "Columbia Heights Educational Campus", 79, 29, league, "Official DCIAA results"],
+  ["bb-ef43227e-0a4e-4eed-b058-a18baf040543", "2026-12-18", "Boys Varsity", "Bard", "John R. Thompson Jr.", 64, 61, league, "Official DCIAA results"],
+  ["bb-confirmed-g-2026-12-18-ballou-at-h-d-woodson", "2026-12-18", "Girls Varsity", "Ballou", "H.D. Woodson", 39, 51, league, "Official DCIAA results"],
+  ["bb-final-b-2026-12-18-patriot-largo", "2026-12-18", "Boys Varsity", "Patriot (VA)", "Largo", 45, 75, "https://novahoops.com/boys-schedule-results/", "NoVA Hoops and MaxPreps finals", {"time": "2:45 PM", "location": "DeMatha Catholic High School", "scheduleSourceUrl": "https://capitolhoops.com/2026-capitol-hoops-challenge-2/", "resultSourceSecondary": "https://www.maxpreps.com/inter-state/basketball/game/largo-upper-marlboro-md-vs-patriot-nokesville-va/12-18-2026/?c=928eff8b-82f9-47b4-9192-c71ecb1bac81"}],
   ["bb-confirmed-b-2026-12-19-meade-at-flowers", "2026-12-19", "Boys Varsity", "Meade", "Flowers", 59, 76, mdB4, "Official MPSSAA school submission"],
   ["bb-final-b-2026-12-19-mckinley-tech-huntingtown", "2026-12-19", "Boys Varsity", "McKinley Tech", "Huntingtown", 51, 12, mdB2, "Official MPSSAA school submission", {"time": "10:00 AM", "location": "North Point High School", "neutralSite": true, "scheduleSourceUrl": "https://octo.quickbase.com/db/bmkzp3u5e?a=dbpage&pageID=13"}],
   ["bb-1a412d32-6bf5-4463-ac38-bde3059070e0", "2026-12-18", "Boys Varsity", "Eastern", "Cardozo", 91, 99, league, "Official DCIAA results"],

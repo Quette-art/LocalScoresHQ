@@ -5,6 +5,13 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-18752a84-a3b2-4cc7-ac4c-553cf208adaf", 64, 47],
+  ["bb-confirmed-b-2026-12-19-john-r-thompson-jr-at-suitland", 49, 57],
+  ["bb-d3fb71d2-430c-471a-9cc5-0a83c95933d7", 73, 61],
+  ["bb-ad27a7a9-2c0a-40c8-9003-7577c78b91f2", 79, 29],
+  ["bb-ef43227e-0a4e-4eed-b058-a18baf040543", 64, 61],
+  ["bb-confirmed-g-2026-12-18-ballou-at-h-d-woodson", 39, 51],
+  ["bb-final-b-2026-12-18-patriot-largo", 45, 75],
   ["bb-confirmed-b-2026-12-19-meade-at-flowers", 59, 76],
   ["bb-final-b-2026-12-19-mckinley-tech-huntingtown", 51, 12],
   ["bb-1a412d32-6bf5-4463-ac38-bde3059070e0", 91, 99],
