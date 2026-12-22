@@ -5,6 +5,9 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-19-coolidge-frederick-douglass", 67, 31],
+  ["bb-final-b-2026-12-19-jackson-reed-clinton-grace", 65, 78],
+  ["bb-final-b-2026-12-19-bladensburg-north-point", 50, 63],
   ["bb-18752a84-a3b2-4cc7-ac4c-553cf208adaf", 64, 47],
   ["bb-confirmed-b-2026-12-19-john-r-thompson-jr-at-suitland", 49, 57],
   ["bb-d3fb71d2-430c-471a-9cc5-0a83c95933d7", 73, 61],
