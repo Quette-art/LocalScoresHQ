@@ -5,6 +5,8 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-wise-boys-2026-12-21", 60, 67],
+  ["bb-final-b-2026-12-21-washington-leadership-shawnee", 43, 34],
   ["bb-final-b-2026-12-19-coolidge-frederick-douglass", 67, 31],
   ["bb-final-b-2026-12-19-jackson-reed-clinton-grace", 65, 78],
   ["bb-final-b-2026-12-19-bladensburg-north-point", 50, 63],
