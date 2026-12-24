@@ -13,7 +13,7 @@ test("every named varsity and JV basketball opponent has a crest and a distinct 
   // A few newly reported crossover opponents use the existing initials fallback
   // until their marks are sourced. This does not exempt any other scheduled game.
   const scoreOnlyTeams = new Set([
-    "Caravel Academy", "Coppin Academy", "Annapolis", "Oakland Mills", "Calvert", "Patriot (VA)", "Shawnee (KY)",
+    "Caravel Academy", "Coppin Academy", "Annapolis", "Oakland Mills", "Calvert", "Patriot (VA)", "Shawnee (KY)", "Mt. Zion Prep Academy Blue", "Audenried (PA)",
     "High School for Construction", "West Catholic (PA)", "Nightingale-Bamford", "KIPP NYC College Prep",
     "Kecoughtan", "Orlando Christian Prep", "Independence (Ashburn, VA)",
     "Chesapeake Science Point", "Clinton Grace Christian", "Herndon", "North Point", "Potomac Senior", "St. Charles", "Taylor Allderdice",

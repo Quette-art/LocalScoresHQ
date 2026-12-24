@@ -5,6 +5,15 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-ceeb4dca-23b2-43ba-a93c-ce66e79446a0", 70, 34],
+  ["bb-bd6c4a1d-45cc-4960-82a0-4b714c10bf8c", 30, 40],
+  ["bb-6a158d94-b8ca-48cc-ae11-6630e68ea3d4", 69, 26],
+  ["bb-1edf3470-d2b7-421a-ac55-6392ea882c8a", 43, 40],
+  ["bb-final-g-2026-12-22-suitland-friendly", 62, 30],
+  ["bb-final-g-2026-12-22-flowers-gwynn-park", 60, 34],
+  ["bb-final-b-2026-12-22-bladensburg-mt-zion-blue", 59, 53],
+  ["bb-final-b-2026-12-22-riverdale-baptist-eleanor-roosevelt", 72, 31],
+  ["bb-final-b-2026-12-22-digital-pioneers-audenried", 66, 72],
   ["bb-wise-boys-2026-12-21", 60, 67],
   ["bb-final-b-2026-12-21-washington-leadership-shawnee", 43, 34],
   ["bb-final-b-2026-12-19-coolidge-frederick-douglass", 67, 31],
