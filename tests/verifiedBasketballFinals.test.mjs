@@ -5,6 +5,9 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-g-2026-12-23-suitland-gwynn-park", 55, 43],
+  ["bb-final-g-2026-12-23-flowers-fairmont-heights", 65, 30],
+  ["bb-final-b-2026-12-22-southern-thompson", 70, 26],
   ["bb-ceeb4dca-23b2-43ba-a93c-ce66e79446a0", 70, 34],
   ["bb-bd6c4a1d-45cc-4960-82a0-4b714c10bf8c", 30, 40],
   ["bb-6a158d94-b8ca-48cc-ae11-6630e68ea3d4", 69, 26],
