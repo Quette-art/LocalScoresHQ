@@ -5,6 +5,8 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-26-queen-annes-fairmont-heights", 86, 71],
+  ["bb-final-b-2026-12-26-flowers-milford-mill", 71, 38],
   ["bb-final-g-2026-12-23-suitland-gwynn-park", 55, 43],
   ["bb-final-g-2026-12-23-flowers-fairmont-heights", 65, 30],
   ["bb-final-b-2026-12-22-southern-thompson", 70, 26],
