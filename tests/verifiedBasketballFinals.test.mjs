@@ -5,6 +5,9 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-27-mckinley-tech-lebanon", 63, 48],
+  ["bb-final-b-2026-12-27-stony-brook-friendship-tech", 53, 59],
+  ["bb-final-b-2026-12-26-eastside-digital-pioneers", 50, 82],
   ["bb-final-b-2026-12-26-queen-annes-fairmont-heights", 86, 71],
   ["bb-final-b-2026-12-26-flowers-milford-mill", 71, 38],
   ["bb-final-g-2026-12-23-suitland-gwynn-park", 55, 43],
