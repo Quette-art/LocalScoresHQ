@@ -5,6 +5,23 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-28-fairmont-heights-hereford", 45, 65],
+  ["bb-final-b-2026-12-28-north-hagerstown-flowers", 69, 62],
+  ["bb-final-b-2026-12-28-mckinley-tech-elizabeth", 47, 46],
+  ["bb-final-b-2026-12-28-oakdale-dunbar", 50, 65],
+  ["bb-final-b-2026-12-28-largo-hayfield", 63, 60],
+  ["bb-final-g-2026-12-28-coolidge-whitman", 42, 33],
+  ["bb-final-b-2026-12-28-northern-surrattsville", 58, 59],
+  ["bb-final-b-2026-12-28-oxon-hill-la-plata", 59, 73],
+  ["bb-301d4aa0-7afb-4304-914a-6ce722a47144", 42, 66],
+  ["bb-final-b-2026-12-28-south-shore-friendship-tech", 46, 55],
+  ["bb-final-b-2026-12-28-kipp-legacy-cresset", 66, 74],
+  ["bb-final-b-2026-12-28-kipp-college-prep-harrells", 31, 61],
+  ["bb-final-b-2026-12-28-digital-pioneers-pacifica", 67, 64],
+  ["bb-final-g-2026-12-28-kipp-legacy-mckinley-tech", 42, 48],
+  ["bb-final-b-2026-12-28-westlake-frederick-douglass", 39, 77],
+  ["bb-final-g-2026-12-28-bowie-westlake", 36, 63],
+  ["bb-final-g-2026-12-28-northern-crossland", 70, 18],
   ["bb-final-b-2026-12-27-mckinley-tech-lebanon", 63, 48],
   ["bb-final-b-2026-12-27-stony-brook-friendship-tech", 53, 59],
   ["bb-final-b-2026-12-26-eastside-digital-pioneers", 50, 82],
