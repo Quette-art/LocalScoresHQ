@@ -79,6 +79,8 @@ for (const [alias, team] of [
   ["CMIT South", "Chesapeake Math & IT Academy South"], ["Potomac (MD)", "Potomac"],
 ]) aliases.set(nameKey(alias), team);
 
+export const boxScoreSchools = [...dc, ...pg].sort((a,b) => a.localeCompare(b));
+export const canonicalBoxScoreSchool = name => aliases.get(nameKey(name)) ?? null;
 const regionBySchool = new Map([...dc.map(team => [team, "DC"]), ...pg.map(team => [team, "PG"])]);
 const wcac = new Set([
   "Academy of the Holy Cross", "The Academy of the Holy Cross", "Archbishop Carroll",

@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /games/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /scores/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /gameStatus/{id} { allow read: if true; allow write: if isAdmin(); }
+    // Unprivileged score corrections are existing public submissions, not scores.
+    match /scoreReports/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['correction','gameSummary','source','pageUrl','status','createdAt'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.correction is string && request.resource.data.correction.size() <= 2000
+        && request.resource.data.gameSummary is string && request.resource.data.gameSummary.size() <= 2000;
+      allow read, update, delete: if isAdmin();
+    }
+    // Vercel server endpoints read/write all these collections via Firebase Admin SDK.
+    // The staff access, submissions, audits and published stats have no client access.
+    // This also prevents direct bypass of role checks, including to subcollections.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

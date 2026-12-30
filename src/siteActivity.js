@@ -2,7 +2,7 @@ let pageId;
 let pending = Promise.resolve();
 function id() { return crypto.randomUUID(); }
 export function reportActivity() {
-  if (typeof window === 'undefined' || document.visibilityState === 'hidden' || window.location.pathname.startsWith('/admin')) return;
+  if (typeof window === 'undefined' || document.visibilityState === 'hidden' || (window.location.pathname.startsWith('/admin') || window.location.pathname === '/school-stats')) return;
   try {
     let deviceId = localStorage.getItem('lshq-analytics-device-v1');
     if (!deviceId) { deviceId = id(); localStorage.setItem('lshq-analytics-device-v1', deviceId); }

@@ -1,3 +1,4 @@
+import { requireAdmin } from "../../server/adminAuth.js";
 import { getFirebaseAdmin } from "../../server/firebaseAdmin.js";
 import { sendFavoritePush } from "../../server/pushNotifications.js";
 import { classifyGameNotification } from "../../src/notificationPolicy.js";
@@ -32,14 +33,8 @@ function cleanGame(game = {}) {
 }
 
 async function verifyAdmin(req) {
-  const authHeader = String(req.headers.authorization || "");
-  if (!authHeader.startsWith("Bearer ")) {
-    throw new Error("Missing authorization token.");
-  }
-
-  const idToken = authHeader.slice("Bearer ".length).trim();
   const { auth } = getFirebaseAdmin();
-  return auth.verifyIdToken(idToken);
+  return requireAdmin(req, auth);
 }
 
 async function sendScore(game) {

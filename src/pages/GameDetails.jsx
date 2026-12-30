@@ -1,3 +1,4 @@
+import BoxScore from "../components/BoxScore";
 import FanPicks from "../components/FanPicks";
 import { resultValue } from "../dashboardUtils.js";
 import React, {
@@ -263,6 +264,8 @@ const GameDetails = ({
   onBack,
   onTeamClick,
   isAdmin,
+  account,
+  schoolStaff,
   onScoreSaved,
 }) => {
   const savedGame = useMemo(() => {
@@ -949,6 +952,8 @@ const GameDetails = ({
         </div>
         <FanPicks key={localGame.id} game={localGame} onShare={shareGame} />
       </section>
+
+      <BoxScore key={localGame.id} game={localGame} account={account} staff={schoolStaff}/>
 
       {showShareGraphic && createPortal(
         <div className="share-score-overlay" onMouseDown={(event) => {

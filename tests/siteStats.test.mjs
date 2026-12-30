@@ -26,7 +26,7 @@ test('shared admin authorization refuses ordinary anonymous users and honors exp
  const old=process.env.LSHQ_ADMIN_EMAILS;process.env.LSHQ_ADMIN_EMAILS='owner@example.com';
  const req={headers:{authorization:'Bearer token'}};
  const auth={verifyIdToken:async()=>({uid:'outsider',firebase:{sign_in_provider:'password'}}),getUser:async()=>({uid:'outsider',email:'other@example.com',providerData:[{providerId:'password'}]})};
- try {await assert.rejects(()=>requireAdmin(req,auth),/Access denied/);auth.getUser=async()=>({uid:'owner',email:'owner@example.com'});assert.equal((await requireAdmin(req,auth)).uid,'owner');}
+ try {await assert.rejects(()=>requireAdmin(req,auth),/Access denied/);auth.verifyIdToken=async()=>({uid:'owner'});auth.getUser=async()=>({uid:'owner',email:'owner@example.com',emailVerified:true});assert.equal((await requireAdmin(req,auth)).uid,'owner');}
  finally {if(old===undefined) delete process.env.LSHQ_ADMIN_EMAILS;else process.env.LSHQ_ADMIN_EMAILS=old;}
 });
 test('client reports favorite changes in order without changing the device identity', async () => {
