@@ -1,0 +1,39 @@
+.box-score-card,.school-stats-page {color:var(--text);background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:14px 0;min-width:0;max-width:100%}
+.box-score-card p,.school-stats-page p {color:var(--text-mid);font-size:14px;line-height:1.5}
+.box-score-toggle {display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:48px;border:0;background:transparent;color:var(--text);font-size:20px;font-weight:800;cursor:pointer;text-align:left}
+.box-score-button {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 13px;background:var(--bg-inset);border:1px solid var(--border-strong);border-radius:10px;color:var(--text);font-size:14px;font-weight:650;text-decoration:none;cursor:pointer}
+.box-score-button.primary {background:#1d64d8;color:white;border-color:#1d64d8}
+.box-score-button:disabled {opacity:.55;cursor:not-allowed}
+.box-score-card h3,.school-stats-page h2 {font-size:18px;margin:18px 0 8px}
+.box-score-scroll {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--border);border-radius:9px;margin:8px 0 14px}
+.box-score-table {border-collapse:collapse;width:100%;min-width:360px;font-size:13px;table-layout:auto;font-variant-numeric:tabular-nums}
+.box-score-table th,.box-score-table td {padding:10px 8px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.box-score-table tr:last-child td,.box-score-table tr:last-child th {border-bottom:0}
+.box-score-table th:first-child {text-align:left;white-space:normal;min-width:110px;position:sticky;left:0;background:var(--bg-surface)}
+.box-score-table thead th {font-size:11px;text-transform:uppercase;background:var(--bg-inset)}
+.box-score-table tbody td:last-child {font-weight:700}
+.box-score-form {padding-top:8px;border-top:1px solid var(--border);display:grid;gap:12px;margin-top:14px}
+.box-score-form fieldset,.school-stats-page fieldset {width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;padding:12px;display:grid;gap:12px}
+.box-score-form legend,.school-stats-page legend {font-weight:700;padding:0 6px}
+.box-score-form label,.school-stats-page label {font-size:14px;color:var(--text-mid);display:grid;gap:5px;min-width:0}
+.box-score-form input:not([type=checkbox]):not([type=file]),.box-score-form textarea,.school-stats-page input:not([type=checkbox]),.school-stats-page select {width:100%;font-size:16px;padding:10px;color:var(--text);background:var(--bg-inset);min-height:44px;border:1px solid var(--border-strong);border-radius:8px}
+.box-score-periods {display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}
+.box-score-check {display:flex!important;align-items:flex-start;gap:9px!important;line-height:1.45;padding:6px 0}
+.box-score-check input {width:20px;height:20px;flex-shrink:0;accent-color:#1d64d8}
+.box-score-actions {display:flex;flex-wrap:wrap;gap:8px}
+.box-score-staff-row {display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding:12px 0}
+.box-score-staff-row span {font-size:12px;color:var(--muted)}
+.box-score-photo,.box-score-player {background:var(--bg-inset);padding:12px 10px;border-radius:10px;min-width:0}
+.box-score-photo h4 {margin:0;color:var(--text)}
+.box-score-photo img {display:block;max-width:100%;max-height:350px;object-fit:contain;margin:12px 0}
+.box-score-file {position:relative;overflow:hidden;display:inline-flex!important;margin:4px 8px 4px 0}
+.box-score-file input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.box-score-player summary {padding:6px 0;font-weight:650;cursor:pointer}
+.box-score-player label {margin:10px 0}
+.box-score-error {color:var(--red)!important;font-weight:650}
+.school-stats-page {max-width:780px;margin:12px auto}
+.school-stats-page form {display:grid;gap:12px}
+.school-stats-page article {border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0}
+.school-stats-page form .box-score-button {justify-self:start}
+.school-stats-page h1 {font-size:25px}
+@media(max-width:500px){.box-score-card,.school-stats-page{padding:10px}.box-score-form fieldset{padding:9px}.box-score-table th,.box-score-table td{padding:9px 7px}.box-score-periods{grid-template-columns:repeat(4,minmax(0,1fr))}}

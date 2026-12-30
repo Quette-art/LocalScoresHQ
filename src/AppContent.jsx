@@ -1,5 +1,7 @@
 import { kickoff } from "./fanPicksPolicy.js";
 import { hasFinal, todayEastern } from "./dashboardUtils.js";
+import SchoolStats, { AdminBoxScores } from "./pages/SchoolStats";
+import { boxScoreRequest } from "./boxScoreClient";
 import AdminSiteStats from "./components/AdminSiteStats";
 import { teamSearchLabel } from "./teamSummary.js";
 import { Search, Settings } from "lucide-react";
@@ -136,6 +138,8 @@ export default function AppContent() {
   }, [selectedGame]);
 
   const [showSettings, setShowSettings] = useState(false);
+  const [account, setAccount] = useState(null);
+  const [accountIdentity, setAccountIdentity] = useState(null);
   const [adminUser, setAdminUser] = useState(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -169,11 +173,34 @@ export default function AppContent() {
   };
 
   useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-      setAdminUser(user);
+    let generation=0, disposed=false;
+    const unsubscribeAuth=onAuthStateChanged(auth,async user=>{
+      const version=++generation;
+      setAccount(user);setAdminUser(null);setAccountIdentity(null);
+      if(!user)return;
+      try {
+        const identity=await boxScoreRequest({view:"identity"});
+        if(!disposed&&version===generation&&auth.currentUser?.uid===user.uid){
+          setAccountIdentity(identity); if(identity.admin)setAdminUser(user);
+        }
+      }catch{
+        // Fail closed: never infer admin access from an authentication session.
+        if(!disposed&&version===generation)setAccountIdentity({admin:false,staff:null,enabled:false,unavailable:true});
+      }
     });
-    return () => unsubscribeAuth();
+    return ()=>{disposed=true;unsubscribeAuth();};
   }, []);
+  async function refreshAccountIdentity(){
+    const user=auth.currentUser;
+    setAdminUser(null);setAccountIdentity(null);
+    if(!user)return;
+    try{
+      await user.reload();await user.getIdToken(true);
+      const identity=await boxScoreRequest({view:"identity"});
+      if(auth.currentUser?.uid!==user.uid)return;
+      setAccount({uid:user.uid,email:user.email,emailVerified:user.emailVerified});setAccountIdentity(identity);if(identity.admin)setAdminUser(user);
+    }catch{if(auth.currentUser?.uid===user.uid)setAccountIdentity({admin:false,staff:null,enabled:false,unavailable:true});}
+  }
 
   useEffect(() => {
     if (
@@ -615,8 +642,11 @@ export default function AppContent() {
                     <p className="settings-status">Signed in as admin</p>
                     <button className="submit-score-btn" onClick={() => { navigate("/admin/stats"); setShowSettings(false); }} style={{ width: "100%", marginBottom: 10 }}>Audience & team stats</button>
                     <button className="submit-score-btn" onClick={() => { handleTabChange("admin"); setShowSettings(false); }} style={{ width: "100%", marginBottom: 10 }}>Score Management Dashboard</button>
+                    <button className="submit-score-btn" onClick={() => { navigate("/admin/box-scores"); setShowSettings(false); }} style={{width:"100%",marginBottom:10}}>School access & box scores</button>
                     <button className="submit-score-btn" onClick={handleLogout}>Sign Out</button>
                   </>
+                ) : account ? (
+                  <><p className="settings-status">Signed in (not an administrator)</p><button className="submit-score-btn" onClick={handleLogout}>Sign Out</button></>
                 ) : (
                   <>
                     <input className="submit-input" type="email" placeholder="Admin email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -626,12 +656,13 @@ export default function AppContent() {
                 )}
               </div>
             </details>
+            <button className="submit-score-btn" onClick={() => { navigate("/school-stats"); setShowSettings(false); }} style={{width:"100%",marginBottom:10}}>School staff box scores</button>
             <button className="close-settings" onClick={() => setShowSettings(false)}>Close</button>
           </div>
         </div>
       )}
 
-      <div className={`topControls${location.pathname === "/team" || activeTab === "home" || activeTab === "favorites" || activeTab === "admin" ? " sports-bar-hidden" : ""}`}>
+      <div className={`topControls${location.pathname === "/team" || location.pathname === "/school-stats" || activeTab === "home" || activeTab === "favorites" || activeTab === "admin" ? " sports-bar-hidden" : ""}`}>
         <div className="sportsBar">
           {sports.map((sport) => (
             <button
@@ -655,9 +686,11 @@ export default function AppContent() {
               game={selectedGame}
               games={games}
               isAdmin={isAdmin}
+              account={account}
+              schoolStaff={accountIdentity?.staff}
               onBack={() => {
                 const returnPath = sessionStorage.getItem("gameReturnPath");
-                if (returnPath?.startsWith("/team?")) {
+                if (returnPath?.startsWith("/team?") || returnPath === "/school-stats") {
                   navigate(returnPath);
                   return;
                 }
@@ -681,6 +714,8 @@ export default function AppContent() {
             />
           }
         />
+        <Route path="/school-stats" element={<main className="mainContent"><SchoolStats account={account} identity={accountIdentity} games={games} onOpenGame={openGameDetails} onRefreshIdentity={refreshAccountIdentity}/></main>}/>
+        <Route path="/admin/box-scores" element={<main className="mainContent">{isAdmin?<AdminBoxScores/>:<div className="no-games"><p>Verified administrator access required.</p><button className="submit-score-btn" onClick={()=>setShowSettings(true)}>Open admin sign in</button></div>}</main>}/>
         <Route path="/admin/stats" element={<main className="mainContent">{isAdmin ? <AdminSiteStats /> : <div className="no-games"><p>Sign in through Settings to access audience stats.</p><button type="button" className="submit-score-btn" onClick={() => setShowSettings(true)}>Open admin sign in</button></div>}</main>} />
         <Route path="/team" element={<TeamProfileRoute games={games} onGameClick={openGameDetails} />} />
         <Route

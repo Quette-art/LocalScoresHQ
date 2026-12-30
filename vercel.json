@@ -26,6 +26,14 @@
     {
       "source": "/team",
       "destination": "/index.html"
+    },
+    {
+      "source": "/school-stats",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/box-scores",
+      "destination": "/index.html"
     }
   ]
 }
