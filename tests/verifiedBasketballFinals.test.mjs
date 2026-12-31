@@ -5,6 +5,17 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-final-b-2026-12-30-patriot-friendship-tech", 57, 52],
+  ["bb-final-g-2026-12-30-dunbar-bonner-prendie", 48, 73],
+  ["bb-final-b-2026-12-30-parkdale-patterson", 22, 45],
+  ["bb-final-b-2026-12-30-friendly-gaithersburg", 67, 72],
+  ["bb-final-b-2026-12-29-bard-penfield", 22, 64],
+  ["bb-final-b-2026-12-29-landon-roosevelt", 50, 57],
+  ["bb-940faed5-4bc1-424f-9e49-2124a763b61e", 65, 60],
+  ["bb-64a7d181-e40b-4a96-9d27-b83e7996519b", 48, 78],
+  ["bb-final-b-2026-12-29-benjamin-franklin-parkdale", 36, 43],
+  ["bb-final-b-2026-12-29-poolesville-cmit-north", 72, 34],
+  ["bb-final-b-2026-12-29-dci-patterson", 36, 44],
   ["bb-final-b-2026-12-28-bard-eisenhower", 64, 67],
   ["bb-final-g-2026-12-28-fairmont-heights-thomas-stone", 50, 77],
   ["bb-final-b-2026-12-29-dunbar-largo", 71, 55],
