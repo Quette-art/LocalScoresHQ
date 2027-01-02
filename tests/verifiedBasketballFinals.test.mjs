@@ -5,6 +5,13 @@ import { classifyGameNotification } from "../src/notificationPolicy.js";
 import { applyVerifiedBasketballFinal, matchesSilentVerifiedBasketballFinal } from "../src/data/verifiedBasketballFinals.js";
 
 const expected = [
+  ["bb-e14b586d-a89a-4a3e-a61a-716c81ed34ab", 58, 40],
+  ["bb-final-b-2027-01-01-mckinley-tech-kipp-legacy", 47, 44],
+  ["bb-0aff73be-74e1-44d2-b5d0-320b93b10f8d", 44, 62],
+  ["bb-final-b-2026-12-30-bowie-gwynn-park", 34, 41],
+  ["bb-final-b-2026-12-30-arundel-high-point", 83, 28],
+  ["bb-final-b-2026-12-30-wootton-cmit-north", 69, 49],
+  ["bb-final-g-2026-12-30-jackson-reed-upper-st-clair", 43, 48],
   ["bb-final-b-2026-12-30-patriot-friendship-tech", 57, 52],
   ["bb-final-g-2026-12-30-dunbar-bonner-prendie", 48, 73],
   ["bb-final-b-2026-12-30-parkdale-patterson", 22, 45],

@@ -13,7 +13,7 @@ test("every named varsity and JV basketball opponent has a crest and a distinct 
   // A few newly reported crossover opponents use the existing initials fallback
   // until their marks are sourced. This does not exempt any other scheduled game.
   const scoreOnlyTeams = new Set([
-    "Penfield (NY)", "Monsignor Bonner-Prendie (PA)", "Gaithersburg", "Benjamin Franklin (Baltimore)", "Poolesville",
+    "Wootton", "Upper St. Clair (PA)", "Penfield (NY)", "Monsignor Bonner-Prendie (PA)", "Gaithersburg", "Benjamin Franklin (Baltimore)", "Poolesville",
     "Eisenhower (PA)", "McEachern (GA)", "Christ School (NC)", "Langley (VA)", "St. Francis (CA)", "Southern Wake Academy (NC)", "Clayton (NC)", "Northwood", "Arundel", "Imhotep Charter (PA)",
     "Caravel Academy", "Coppin Academy", "Annapolis", "Oakland Mills", "Calvert", "Patriot (VA)", "Shawnee (KY)", "Mt. Zion Prep Academy Blue", "Audenried (PA)", "Queen Anne's County", "Lebanon (OH)", "Stony Brook (NY)", "Eastside (CA)", "Elizabeth (NJ)", "Hayfield (VA)", "South Shore (NY)", "Harrells Christian Academy (NC)", "Pacifica (Oxnard, CA)", "Hereford", "North Hagerstown", "Oakdale", "Whitman", "Northern",
     "High School for Construction", "West Catholic (PA)", "Nightingale-Bamford", "KIPP NYC College Prep",
